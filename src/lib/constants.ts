@@ -9,4 +9,5 @@ export const NON_CANONICAL_POKEMON_IDS = [
   'djrotom',
   'chefdente',
   'tinkamaster',
+  'galcremie',
 ]
