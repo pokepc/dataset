@@ -15,6 +15,9 @@ and `src/lib` follow the v8 model in the
 
 Create and update Backlog records with the `backlog` CLI rather than editing their files.
 
+Commit directly to `main`. Do not create a branch unless the user asks for one or approves it, or
+the session runs in a git worktree.
+
 This repository is public. Keep documentation self-contained, use public links, and avoid private
 tracker references, nonpublic repositories, and developer-specific paths.
 
