@@ -42,12 +42,14 @@ describe('pokedex-logic', () => {
       isNational: true,
       baseDex: null,
       pkApiId: null,
+      releaseDate: '2026-04-08',
       entries: [
         {
           pid: 'pikachu',
           dexNum: 25,
           isForm: false,
           transferOnly: true,
+          isNew: true,
           isNonCanonical: undefined,
           originDex: 'kanto',
           meta: { id: 'pikachuplush' },
@@ -60,10 +62,12 @@ describe('pokedex-logic', () => {
     expect(draft.region).toBe('')
     expect(draft.baseDex).toBe('')
     expect(draft.pkApiId).toBe('')
+    expect(draft.releaseDate).toBe('2026-04-08')
     expect(draft.entries[0]).toMatchObject({
       pid: 'pikachu',
       dexNum: '25',
       transferOnly: TRI_STATE_TRUE,
+      isNew: TRI_STATE_TRUE,
       isNonCanonical: TRI_STATE_UNSET,
       originDex: 'kanto',
     })
@@ -73,6 +77,22 @@ describe('pokedex-logic', () => {
     expect(cycleTriStateBooleanValue(TRI_STATE_UNSET)).toBe(TRI_STATE_TRUE)
     expect(cycleTriStateBooleanValue(TRI_STATE_TRUE)).toBe(TRI_STATE_FALSE)
     expect(cycleTriStateBooleanValue(TRI_STATE_FALSE)).toBe(TRI_STATE_UNSET)
+  })
+
+  it('toPokedexDraft leaves releaseDate and isNew empty when the record omits them', () => {
+    const draft = toPokedexDraft({
+      id: 'kanto',
+      name: 'Kanto Pokedex',
+      gen: 1,
+      region: 'kanto',
+      isNational: false,
+      baseDex: null,
+      pkApiId: 'kanto',
+      entries: [{ pid: 'bulbasaur', dexNum: 1, isForm: false }],
+    })
+
+    expect(draft.releaseDate).toBe('')
+    expect(draft.entries[0]?.isNew).toBe(TRI_STATE_UNSET)
   })
 
   it('insertPokedexEntryBelow inserts directly after the target row', () => {
@@ -124,6 +144,7 @@ describe('pokedex-logic', () => {
         dexNum: '25',
         isForm: false,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -134,6 +155,7 @@ describe('pokedex-logic', () => {
         dexNum: '25',
         isForm: true,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -144,6 +166,7 @@ describe('pokedex-logic', () => {
         dexNum: '25',
         isForm: true,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -154,6 +177,7 @@ describe('pokedex-logic', () => {
         dexNum: '26',
         isForm: false,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -164,6 +188,7 @@ describe('pokedex-logic', () => {
         dexNum: '133',
         isForm: false,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -174,6 +199,7 @@ describe('pokedex-logic', () => {
         dexNum: '133',
         isForm: true,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -184,6 +210,7 @@ describe('pokedex-logic', () => {
         dexNum: '25',
         isForm: true,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -210,6 +237,7 @@ describe('pokedex-logic', () => {
         dexNum: '25',
         isForm: false,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -220,6 +248,7 @@ describe('pokedex-logic', () => {
         dexNum: '26',
         isForm: false,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -230,6 +259,7 @@ describe('pokedex-logic', () => {
         dexNum: '333',
         isForm: false,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -256,6 +286,7 @@ describe('pokedex-logic', () => {
         dexNum: '',
         isForm: false,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -266,6 +297,7 @@ describe('pokedex-logic', () => {
         dexNum: '',
         isForm: true,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -276,6 +308,7 @@ describe('pokedex-logic', () => {
         dexNum: '',
         isForm: true,
         transferOnly: TRI_STATE_UNSET,
+        isNew: TRI_STATE_UNSET,
         isNonCanonical: TRI_STATE_UNSET,
         originDex: undefined,
         meta: undefined,
@@ -290,6 +323,7 @@ describe('pokedex-logic', () => {
         startingDexNum: '10',
         isForm: false,
         transferOnly: TRI_STATE_TRUE,
+        isNew: TRI_STATE_TRUE,
         isNonCanonical: TRI_STATE_FALSE,
       }),
     )
@@ -300,6 +334,7 @@ describe('pokedex-logic', () => {
         dexNum: 10,
         isForm: false,
         transferOnly: TRI_STATE_TRUE,
+        isNew: TRI_STATE_TRUE,
         isNonCanonical: TRI_STATE_FALSE,
       },
       {
@@ -307,6 +342,7 @@ describe('pokedex-logic', () => {
         dexNum: 11,
         isForm: false,
         transferOnly: TRI_STATE_TRUE,
+        isNew: TRI_STATE_TRUE,
         isNonCanonical: TRI_STATE_FALSE,
       },
       {
@@ -314,6 +350,7 @@ describe('pokedex-logic', () => {
         dexNum: 12,
         isForm: false,
         transferOnly: TRI_STATE_TRUE,
+        isNew: TRI_STATE_TRUE,
         isNonCanonical: TRI_STATE_FALSE,
       },
     ])
@@ -417,6 +454,7 @@ describe('pokedex-logic', () => {
         startingDexNum: '25',
         isForm: true,
         transferOnly: TRI_STATE_FALSE,
+        isNew: TRI_STATE_TRUE,
         isNonCanonical: TRI_STATE_TRUE,
       }),
       () => `generated-${++nextId}`,
@@ -429,6 +467,7 @@ describe('pokedex-logic', () => {
         dexNum: '25',
         isForm: true,
         transferOnly: TRI_STATE_FALSE,
+        isNew: TRI_STATE_TRUE,
         isNonCanonical: TRI_STATE_TRUE,
         originDex: undefined,
         meta: undefined,
@@ -439,6 +478,7 @@ describe('pokedex-logic', () => {
         dexNum: '25',
         isForm: true,
         transferOnly: TRI_STATE_FALSE,
+        isNew: TRI_STATE_TRUE,
         isNonCanonical: TRI_STATE_TRUE,
         originDex: undefined,
         meta: undefined,
@@ -488,6 +528,7 @@ describe('pokedex-logic', () => {
       isNational: true,
       baseDex: '',
       pkApiId: '',
+      releaseDate: '',
       entries: [
         {
           clientId: 'row-1',
@@ -495,6 +536,7 @@ describe('pokedex-logic', () => {
           dexNum: '25',
           isForm: false,
           transferOnly: TRI_STATE_UNSET,
+          isNew: TRI_STATE_UNSET,
           isNonCanonical: TRI_STATE_FALSE,
           originDex: 'kanto',
           meta: { id: 'pikachuplush' } as Pkds.PokedexEntry['meta'],
@@ -512,18 +554,64 @@ describe('pokedex-logic', () => {
       isNational: true,
       baseDex: null,
       pkApiId: null,
+      releaseDate: undefined,
       entries: [
         {
           pid: 'pikachu',
           dexNum: 25,
           isForm: false,
           transferOnly: undefined,
+          isNew: undefined,
           isNonCanonical: false,
           originDex: 'kanto',
           meta: { id: 'pikachuplush' },
         },
       ],
     })
+  })
+
+  it('normalizePokedexDraft keeps a set releaseDate and isNew, placing them after their neighbours', () => {
+    const normalized = normalizePokedexDraft({
+      id: 'champions-reg-m-b',
+      name: 'Regulation M-B',
+      shortDesc: '',
+      desc: '',
+      gen: '9',
+      region: '',
+      isNational: false,
+      baseDex: '',
+      pkApiId: '',
+      releaseDate: ' 2026-06-17 ',
+      entries: [
+        {
+          clientId: 'row-1',
+          pid: 'pikachu',
+          dexNum: '1',
+          isForm: false,
+          transferOnly: TRI_STATE_UNSET,
+          isNew: TRI_STATE_TRUE,
+          isNonCanonical: TRI_STATE_UNSET,
+        },
+        {
+          clientId: 'row-2',
+          pid: 'raichu',
+          dexNum: '2',
+          isForm: false,
+          transferOnly: TRI_STATE_UNSET,
+          isNew: TRI_STATE_FALSE,
+          isNonCanonical: TRI_STATE_UNSET,
+        },
+      ],
+    })
+
+    expect(normalized.releaseDate).toBe('2026-06-17')
+    expect(normalized.entries.map((entry) => entry.isNew)).toEqual([true, false])
+    expect(Object.keys(normalized).indexOf('releaseDate')).toBe(
+      Object.keys(normalized).indexOf('pkApiId') + 1,
+    )
+    expect(Object.keys(normalized.entries[0]!).indexOf('isNew')).toBe(
+      Object.keys(normalized.entries[0]!).indexOf('transferOnly') + 1,
+    )
   })
 
   it('validatePokedexDraft returns deterministic general and row errors', () => {
@@ -538,6 +626,7 @@ describe('pokedex-logic', () => {
         isNational: true,
         baseDex: 'missing-dex',
         pkApiId: '',
+        releaseDate: '2026-6-17',
         entries: [
           {
             clientId: 'row-1',
@@ -545,6 +634,7 @@ describe('pokedex-logic', () => {
             dexNum: '-1',
             isForm: false,
             transferOnly: TRI_STATE_UNSET,
+            isNew: TRI_STATE_UNSET,
             isNonCanonical: TRI_STATE_UNSET,
           },
         ],
@@ -559,12 +649,43 @@ describe('pokedex-logic', () => {
       gen: 'Generation must be an integer between 0 and 10.',
       region: 'Region must be a valid region id or left empty.',
       baseDex: 'Base Dex must be a valid Pokedex id or left empty.',
+      releaseDate: 'Release date must be a valid YYYY-MM-DD date or left empty.',
     })
     expect(validation.entryErrors['row-1']).toEqual({
       pid: 'Pokemon id is invalid.',
       dexNum: 'Dex number must be an integer between 0 and 99999.',
     })
     expect(hasPokedexDraftValidationErrors(validation)).toBe(true)
+  })
+
+  it('validatePokedexDraft accepts an empty or real YYYY-MM-DD releaseDate only', () => {
+    const releaseDateError = (releaseDate: string) =>
+      validatePokedexDraft(
+        {
+          id: 'kanto',
+          name: 'Kanto',
+          shortDesc: '',
+          desc: '',
+          gen: '1',
+          region: '',
+          isNational: false,
+          baseDex: '',
+          pkApiId: '',
+          releaseDate,
+          entries: [],
+        },
+        new Set(),
+        new Set(),
+        new Set(),
+      ).generalErrors.releaseDate
+
+    expect(releaseDateError('')).toBeUndefined()
+    expect(releaseDateError('2026-06-17')).toBeUndefined()
+    expect(releaseDateError('2024-02-29')).toBeUndefined()
+    expect(releaseDateError('2026-02-30')).toBeDefined()
+    expect(releaseDateError('2026-13-01')).toBeDefined()
+    expect(releaseDateError('17/06/2026')).toBeDefined()
+    expect(releaseDateError('2026-06-17T00:00')).toBeDefined()
   })
 })
 

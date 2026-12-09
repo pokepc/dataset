@@ -52,6 +52,7 @@ export type PokedexEntryDraft = {
   dexNum: string
   isForm: boolean
   transferOnly: TriStateBooleanValue
+  isNew: TriStateBooleanValue
   isNonCanonical: TriStateBooleanValue
   originDex?: string
   meta?: Pkds.PokedexEntry['meta']
@@ -67,11 +68,12 @@ export type PokedexDraft = {
   isNational: boolean
   baseDex: string
   pkApiId: string
+  releaseDate: string
   entries: PokedexEntryDraft[]
 }
 
 export type PokedexDraftValidation = {
-  generalErrors: Partial<Record<'name' | 'gen' | 'region' | 'baseDex', string>>
+  generalErrors: Partial<Record<'name' | 'gen' | 'region' | 'baseDex' | 'releaseDate', string>>
   entryErrors: Record<string, Partial<Record<'pid' | 'dexNum', string>>>
 }
 
@@ -83,6 +85,7 @@ export type BatchAddDraft = {
   startingDexNum: string
   isForm: boolean
   transferOnly: TriStateBooleanValue
+  isNew: TriStateBooleanValue
   isNonCanonical: TriStateBooleanValue
   startingDexNumWasEdited: boolean
 }
@@ -96,6 +99,7 @@ export type BatchAddPreviewEntry = {
   dexNum: number | null
   isForm: boolean
   transferOnly: TriStateBooleanValue
+  isNew: TriStateBooleanValue
   isNonCanonical: TriStateBooleanValue
 }
 
@@ -114,6 +118,7 @@ export function createBatchAddDraft(overrides?: Partial<BatchAddDraft>): BatchAd
     startingDexNum: '',
     isForm: false,
     transferOnly: TRI_STATE_UNSET,
+    isNew: TRI_STATE_UNSET,
     isNonCanonical: TRI_STATE_UNSET,
     startingDexNumWasEdited: false,
     ...overrides,
@@ -142,6 +147,7 @@ export function createPokedexEntryDraft(
     dexNum: entry?.dexNum === undefined ? '' : String(entry.dexNum),
     isForm: entry?.isForm ?? false,
     transferOnly: booleanToTriStateBooleanValue(entry?.transferOnly),
+    isNew: booleanToTriStateBooleanValue(entry?.isNew),
     isNonCanonical: booleanToTriStateBooleanValue(entry?.isNonCanonical),
     originDex: entry?.originDex,
     meta: entry?.meta,
@@ -159,6 +165,7 @@ export function toPokedexDraft(pokedex: EditorPokedex): PokedexDraft {
     isNational: pokedex.isNational,
     baseDex: pokedex.baseDex ?? '',
     pkApiId: pokedex.pkApiId ?? '',
+    releaseDate: pokedex.releaseDate ?? '',
     entries: pokedex.entries.map((entry, index) =>
       createPokedexEntryDraft(`${pokedex.id}-entry-${index}`, entry),
     ),
@@ -408,6 +415,7 @@ export function getBatchAddPreviewEntries(draft: BatchAddDraft): BatchAddPreview
     dexNum: startingDexNum === null ? null : draft.isForm ? startingDexNum : startingDexNum + index,
     isForm: draft.isForm,
     transferOnly: draft.transferOnly,
+    isNew: draft.isNew,
     isNonCanonical: draft.isNonCanonical,
   }))
 }
@@ -422,6 +430,7 @@ export function createBatchAddEntryDrafts(
       dexNum: entry.dexNum ?? undefined,
       isForm: entry.isForm,
       transferOnly: triStateBooleanValueToBoolean(entry.transferOnly),
+      isNew: triStateBooleanValueToBoolean(entry.isNew),
       isNonCanonical: triStateBooleanValueToBoolean(entry.isNonCanonical),
     }),
   )
@@ -448,16 +457,25 @@ export function normalizePokedexDraft(draft: PokedexDraft): EditorPokedex {
     isNational: draft.isNational,
     baseDex: normalizeTextToNullable(draft.baseDex),
     pkApiId: normalizeTextToNullable(draft.pkApiId),
+    releaseDate: normalizeTextToOptional(draft.releaseDate),
     entries: draft.entries.map((entry) => ({
       pid: entry.pid.trim(),
       dexNum: Number.parseInt(entry.dexNum, 10),
       isForm: entry.isForm,
       transferOnly: triStateBooleanValueToBoolean(entry.transferOnly),
+      isNew: triStateBooleanValueToBoolean(entry.isNew),
       isNonCanonical: triStateBooleanValueToBoolean(entry.isNonCanonical),
       originDex: entry.originDex,
       meta: entry.meta,
     })),
   }
+}
+
+/** Whether `value` is a real calendar date written as `YYYY-MM-DD`. */
+function isValidDateDay(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const date = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
 }
 
 export function validatePokedexDraft(
@@ -486,6 +504,11 @@ export function validatePokedexDraft(
 
   if (draft.baseDex.trim().length > 0 && !validBaseDexIds.has(draft.baseDex.trim())) {
     generalErrors.baseDex = 'Base Dex must be a valid Pokedex id or left empty.'
+  }
+
+  const releaseDate = draft.releaseDate.trim()
+  if (releaseDate.length > 0 && !isValidDateDay(releaseDate)) {
+    generalErrors.releaseDate = 'Release date must be a valid YYYY-MM-DD date or left empty.'
   }
 
   for (const entry of draft.entries) {

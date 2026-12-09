@@ -43,6 +43,7 @@ function createPokedex(
     isNational: overrides.isNational ?? false,
     baseDex: overrides.baseDex ?? null,
     pkApiId: overrides.pkApiId ?? null,
+    ...(overrides.releaseDate !== undefined ? { releaseDate: overrides.releaseDate } : {}),
     entries: overrides.entries ?? [],
   }
 }
@@ -87,6 +88,7 @@ const draftHeader = {
   isNational: false,
   baseDex: '',
   pkApiId: '',
+  releaseDate: '',
 }
 
 describe('pokedex-logic.server', () => {
@@ -148,6 +150,7 @@ describe('pokedex-logic.server', () => {
             dexNum: '1',
             isForm: false,
             transferOnly: 'unset',
+            isNew: 'unset',
             isNonCanonical: 'unset',
           },
         ],
@@ -200,6 +203,7 @@ describe('pokedex-logic.server', () => {
             dexNum: '26',
             isForm: false,
             transferOnly: 'unset',
+            isNew: 'unset',
             isNonCanonical: 'unset',
           },
           {
@@ -208,6 +212,7 @@ describe('pokedex-logic.server', () => {
             dexNum: '25',
             isForm: false,
             transferOnly: 'true',
+            isNew: 'unset',
             isNonCanonical: 'unset',
             originDex: 'national',
             meta: { id: 'pikachuplush' },
@@ -240,10 +245,118 @@ describe('pokedex-logic.server', () => {
     const [record, path] = mocks.writeDatasetFile.mock.calls[0]!
     expect(path).toBe('pokedexes/kanto.json')
     expect(JSON.parse(JSON.stringify(record))).toEqual(expectedRecord)
+    // Without releaseDate or isNew, the file keeps its exact keys and key order.
+    expect(JSON.stringify(record, null, 2)).toBe(JSON.stringify(expectedRecord, null, 2))
     expect(mocks.updateTextFile).toHaveBeenCalledWith('i18n/eng/pokedexes.json', 'kanto', {
       name: 'Kanto Pokédex',
       desc: 'Original 151.',
       entries: entryText,
     })
+  })
+
+  function mockSingleEntryKanto(existing: Pkds.Pokedex) {
+    mocks.loadAllPokedexes.mockReturnValue([existing])
+    mocks.loadAllPokemon.mockReturnValue([createPokemon({ id: 'pikachu', debutIn: 'red' })])
+    mocks.readDatasetFile.mockReturnValue(structuredClone(existing))
+  }
+
+  function pikachuRow(overrides: Record<string, unknown> = {}) {
+    return {
+      clientId: 'row-1',
+      pid: 'pikachu',
+      dexNum: '25',
+      isForm: false,
+      transferOnly: 'false',
+      isNew: 'unset',
+      isNonCanonical: 'unset',
+      originDex: 'national',
+      ...overrides,
+    }
+  }
+
+  it('savePokedexFromForm writes releaseDate and isNew after pkApiId and transferOnly', async () => {
+    mockSingleEntryKanto(
+      createPokedex({
+        id: 'kanto',
+        gen: 1,
+        region: 'kanto',
+        entries: [{ pid: 'pikachu', dexNum: 25, isForm: false }],
+      }),
+    )
+
+    const result = await savePokedexFromForm(
+      saveRequest({
+        ...draftHeader,
+        releaseDate: '2026-06-17',
+        entries: [pikachuRow({ isNew: 'true' })],
+      }),
+      { id: 'kanto' },
+    )
+
+    expect(result.success).toBe(true)
+    const [record] = mocks.writeDatasetFile.mock.calls[0]!
+    expect(JSON.stringify(record, null, 2)).toBe(
+      JSON.stringify(
+        {
+          id: 'kanto',
+          gen: 1,
+          region: 'kanto',
+          isNational: false,
+          baseDex: null,
+          pkApiId: null,
+          releaseDate: '2026-06-17',
+          entries: [
+            {
+              pid: 'pikachu',
+              dexNum: 25,
+              isForm: false,
+              transferOnly: false,
+              isNew: true,
+              originDex: 'national',
+            },
+          ],
+        },
+        null,
+        2,
+      ),
+    )
+  })
+
+  it('savePokedexFromForm omits releaseDate and isNew once they are cleared', async () => {
+    mockSingleEntryKanto(
+      createPokedex({
+        id: 'kanto',
+        gen: 1,
+        region: 'kanto',
+        releaseDate: '2026-06-17',
+        entries: [{ pid: 'pikachu', dexNum: 25, isForm: false, isNew: true }],
+      }),
+    )
+
+    const result = await savePokedexFromForm(
+      saveRequest({ ...draftHeader, releaseDate: ' ', entries: [pikachuRow()] }),
+      { id: 'kanto' },
+    )
+
+    expect(result.success).toBe(true)
+    const [record] = mocks.writeDatasetFile.mock.calls[0]!
+    const written = JSON.parse(JSON.stringify(record))
+    expect(written).not.toHaveProperty('releaseDate')
+    expect(written.entries[0]).not.toHaveProperty('isNew')
+  })
+
+  it('savePokedexFromForm rejects a malformed releaseDate', async () => {
+    mockSingleEntryKanto(createPokedex({ id: 'kanto', gen: 1, region: 'kanto' }))
+
+    const result = await savePokedexFromForm(
+      saveRequest({ ...draftHeader, releaseDate: '2026-02-30', entries: [pikachuRow()] }),
+      { id: 'kanto' },
+    )
+
+    expect(result).toEqual({
+      success: false,
+      error: 'Pokedex data is invalid. Please fix the highlighted fields.',
+    })
+    expect(mocks.writeDatasetFile).not.toHaveBeenCalled()
   })
 })

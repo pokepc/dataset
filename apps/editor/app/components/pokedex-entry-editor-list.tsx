@@ -215,8 +215,8 @@ export function PokedexEntryEditorList({
                 className={cn(
                   'grid gap-2.5',
                   isEditing
-                    ? 'lg:grid-cols-[auto_minmax(0,1.5fr)_104px_92px_132px_132px_auto] lg:items-center'
-                    : 'lg:grid-cols-[auto_minmax(180px,1.7fr)_90px_86px_118px_118px_auto] lg:items-center',
+                    ? 'lg:grid-cols-[auto_minmax(0,1.5fr)_104px_92px_132px_132px_132px_auto] lg:items-center'
+                    : 'lg:grid-cols-[auto_minmax(180px,1.7fr)_90px_86px_118px_86px_118px_auto] lg:items-center',
                 )}
               >
                 <div className="flex items-start justify-center pt-1">
@@ -289,6 +289,30 @@ export function PokedexEntryEditorList({
                         onValueChange={(value) =>
                           onUpdateEntry(entry.clientId, {
                             transferOnly: (value ?? TRI_STATE_UNSET) as TriStateBooleanValue,
+                          })
+                        }
+                        disabled={disabled}
+                      >
+                        <SelectTrigger className="h-12 w-full rounded-xl">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {triStateOptions.map((option) => (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-1">
+                      <p className="text-muted-foreground text-xs font-medium">New</p>
+                      <Select
+                        value={entry.isNew}
+                        onValueChange={(value) =>
+                          onUpdateEntry(entry.clientId, {
+                            isNew: (value ?? TRI_STATE_UNSET) as TriStateBooleanValue,
                           })
                         }
                         disabled={disabled}
@@ -403,6 +427,33 @@ export function PokedexEntryEditorList({
                         {entry.transferOnly === TRI_STATE_TRUE
                           ? 'Yes'
                           : entry.transferOnly === TRI_STATE_FALSE
+                            ? 'No'
+                            : 'Unset'}
+                      </Button>
+                    </div>
+
+                    <div className="space-y-1">
+                      <p className="text-muted-foreground text-xs font-medium">New</p>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="xs"
+                        disabled={disabled}
+                        className={cn(
+                          'h-7 rounded-full px-3 text-xs',
+                          triStateButtonClassName(entry.isNew),
+                        )}
+                        onClick={() =>
+                          onUpdateEntry(entry.clientId, {
+                            isNew: cycleTriStateBooleanValue(entry.isNew),
+                          })
+                        }
+                        title="Cycle New: Unset -> Yes -> No"
+                        aria-label={`Cycle New value for ${selectedPokemon?.label || entry.pid || 'this row'}`}
+                      >
+                        {entry.isNew === TRI_STATE_TRUE
+                          ? 'Yes'
+                          : entry.isNew === TRI_STATE_FALSE
                             ? 'No'
                             : 'Unset'}
                       </Button>

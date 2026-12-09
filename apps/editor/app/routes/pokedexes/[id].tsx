@@ -553,6 +553,27 @@ export default function PokedexEditorPage({
               />
             </div>
 
+            <div className="space-y-1">
+              <Label htmlFor="dex-release-date">Release Date</Label>
+              <Input
+                id="dex-release-date"
+                type="date"
+                value={draft.releaseDate}
+                onChange={(event) => updateDraft('releaseDate', event.target.value)}
+                aria-invalid={validation.generalErrors.releaseDate ? true : undefined}
+              />
+              {validation.generalErrors.releaseDate ? (
+                <p className="text-destructive min-h-4 text-xs">
+                  {validation.generalErrors.releaseDate}
+                </p>
+              ) : (
+                <p className="text-muted-foreground min-h-4 text-xs">
+                  When the dex took effect, e.g. a regulation set start. Empty if it shipped with
+                  its game.
+                </p>
+              )}
+            </div>
+
             <label className="flex items-center gap-2 pt-7 text-sm font-medium">
               <input
                 type="checkbox"
@@ -675,6 +696,12 @@ export default function PokedexEditorPage({
                   updateBatchAddDraft((current) => ({
                     ...current,
                     transferOnly: value,
+                  }))
+                }
+                onIsNewChange={(value) =>
+                  updateBatchAddDraft((current) => ({
+                    ...current,
+                    isNew: value,
                   }))
                 }
                 onIsNonCanonicalChange={(value) =>

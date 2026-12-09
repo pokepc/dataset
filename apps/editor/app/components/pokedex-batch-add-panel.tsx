@@ -46,6 +46,7 @@ type PokedexBatchAddPanelProps = {
   onStartingDexNumChange: (value: string) => void
   onIsFormChange: (value: boolean) => void
   onTransferOnlyChange: (value: TriStateBooleanValue) => void
+  onIsNewChange: (value: TriStateBooleanValue) => void
   onIsNonCanonicalChange: (value: TriStateBooleanValue) => void
   onInsert: () => void
 }
@@ -104,6 +105,7 @@ export function PokedexBatchAddPanel({
   onStartingDexNumChange,
   onIsFormChange,
   onTransferOnlyChange,
+  onIsNewChange,
   onIsNonCanonicalChange,
   onInsert,
 }: PokedexBatchAddPanelProps) {
@@ -200,7 +202,7 @@ export function PokedexBatchAddPanel({
           </p>
         </div>
 
-        <div className="grid gap-4 lg:grid-cols-[140px_auto_160px_160px] lg:items-end">
+        <div className="grid gap-4 lg:grid-cols-[140px_auto_160px_160px_160px] lg:items-end">
           <div className="space-y-1">
             <Label htmlFor="batch-starting-dex-num">Starting Dex Num</Label>
             <Input
@@ -235,6 +237,28 @@ export function PokedexBatchAddPanel({
               value={draft.transferOnly}
               onValueChange={(value) =>
                 onTransferOnlyChange((value ?? TRI_STATE_UNSET) as TriStateBooleanValue)
+              }
+              disabled={disabled}
+            >
+              <SelectTrigger className="h-10 w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {triStateOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-1">
+            <Label>New</Label>
+            <Select
+              value={draft.isNew}
+              onValueChange={(value) =>
+                onIsNewChange((value ?? TRI_STATE_UNSET) as TriStateBooleanValue)
               }
               disabled={disabled}
             >
@@ -299,7 +323,7 @@ export function PokedexBatchAddPanel({
                 return (
                   <div
                     key={previewEntry.pid}
-                    className="border-border/70 bg-background/70 grid gap-3 rounded-xl border p-3 lg:grid-cols-[minmax(0,1.4fr)_110px_90px_120px_120px_auto] lg:items-center"
+                    className="border-border/70 bg-background/70 grid gap-3 rounded-xl border p-3 lg:grid-cols-[minmax(0,1.4fr)_110px_90px_120px_90px_120px_auto] lg:items-center"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       {pokemon ? (
@@ -351,6 +375,11 @@ export function PokedexBatchAddPanel({
                     <div className="space-y-1">
                       <p className="text-muted-foreground text-xs font-medium">Transfer Only</p>
                       {triStateBadge(previewEntry.transferOnly)}
+                    </div>
+
+                    <div className="space-y-1">
+                      <p className="text-muted-foreground text-xs font-medium">New</p>
+                      {triStateBadge(previewEntry.isNew)}
                     </div>
 
                     <div className="space-y-1">
