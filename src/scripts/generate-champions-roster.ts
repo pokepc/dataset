@@ -1,68 +1,78 @@
 /**
- * Generate a Champions "Regular Roster" pokedex for a given Regulation Set.
+ * Generate a Champions "Regular Roster" Pokédex for a Regulation Set.
  *
- * Reads every Pokémon in the Champions roster (`data/mods/champions/roster.json`), orders
- * them by `data/indices/pokemon.json`, and writes a pokedex file shaped like
- * `data/pokedexes/champions-regular-roster-m-a.json`. It also registers the new
- * pokedex id in `data/indices/pokedexes.json` and in the `pokedexes` array of
- * `data/games/champions.json` (both idempotent).
+ * Writes `data/pokedexes/champions-regular-roster-<set>.json`, its English name and descriptions in
+ * `data/i18n/eng/pokedexes.json`, and registers the id in `data/indices/pokedexes.json` and the
+ * `pokedexes` of `data/games/champions.json` (all idempotent). Run `pnpm format` afterwards.
  *
- * A Regulation Set that adds to the previous one can be built from that set's
- * roster instead, with the newly announced Pokémon passed in explicitly. This
- * is the only way to build a set whose additions are not in the ROM dump yet,
- * and it keeps the base roster's own ordering (M-A and M-B deliberately list
- * the recruitable Vivillon/Furfrou pattern ahead of the transfer-only ones).
+ * Without `--base`, the roster is every Pokémon in `data/mods/champions/roster.json` (the ROM dump),
+ * in `data/indices/pokemon.json` order. A set that extends the previous one is built from that
+ * set's roster instead, keeping its order and `transferOnly` flags, with the additions spliced in at
+ * their national slot and marked `isNew`. Additions come from `--add`, from `--add-from-rom` (every
+ * ROM roster Pokémon the base set lacks), or both.
  *
  * Usage:
  *   bun src/scripts/generate-champions-roster.ts <SET_ID> [options]
  *
- *   --base <SET_ID>   build on top of that set's roster instead of the ROM dump
- *   --add <pid,...>   Pokémon to add, inserted at their `indices/pokemon.json` slot
- *   --preliminary     note in `desc` that the announced additions are incomplete
+ *   --base <SET_ID>        build on top of that set's roster instead of the ROM dump
+ *   --add <pid,...>        Pokémon to add, inserted at their `indices/pokemon.json` slot
+ *   --add-from-rom         add every ROM roster Pokémon missing from the base set
+ *   --release-date <date>  the set's start date (YYYY-MM-DD), written as `releaseDate`
+ *   --preliminary          note in `desc` that the announced additions are incomplete
  *
- *   bun src/scripts/generate-champions-roster.ts M-B
+ *   bun src/scripts/generate-champions-roster.ts M-D --base M-C --add-from-rom --release-date 2026-12-02
  *   bun src/scripts/generate-champions-roster.ts M-C --base M-B --add rillaboom,baxcalibur --preliminary
  */
 import fs from 'node:fs'
 import path from 'node:path'
-
-interface ChampionsPokemon {
-  id: string
-  nid: string
-  isForm: boolean
-}
 
 interface PokedexEntry {
   pid: string
   dexNum: number
   isForm: boolean
   transferOnly?: boolean
+  isNew?: boolean
+}
+
+interface Options {
+  baseSetId?: string
+  additions: string[]
+  addFromRom: boolean
+  releaseDate?: string
+  preliminary: boolean
 }
 
 const DATA_DIR = path.resolve(process.env.POKEPC_DATASET_DIR ?? 'data')
 const CHAMPIONS_ROSTER = path.join(DATA_DIR, 'mods', 'champions', 'roster.json')
 const POKEMON_INDEX = path.join(DATA_DIR, 'indices', 'pokemon.json')
 const POKEDEXES_INDEX = path.join(DATA_DIR, 'indices', 'pokedexes.json')
+const POKEDEXES_I18N = path.join(DATA_DIR, 'i18n', 'eng', 'pokedexes.json')
 const CHAMPIONS_GAME = path.join(DATA_DIR, 'games', 'champions.json')
 const POKEDEXES_DIR = path.join(DATA_DIR, 'pokedexes')
 const POKEMON_DIR = path.join(DATA_DIR, 'pokemon')
 
+const USAGE = `Usage: bun src/scripts/generate-champions-roster.ts <SET_ID> [options]
+  --base <SET_ID>        build on top of that set's roster instead of the ROM dump
+  --add <pid,...>        Pokémon to add, at their indices/pokemon.json slot
+  --add-from-rom         add every ROM roster Pokémon missing from the base set
+  --release-date <date>  the set's start date (YYYY-MM-DD)
+  --preliminary          note in \`desc\` that the announced additions are incomplete`
+
 function readJson<T>(file: string): T {
   return JSON.parse(fs.readFileSync(file, 'utf8')) as T
+}
+
+function writeJson(file: string, data: unknown): void {
+  fs.writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`)
+  console.log(`[write] ${path.relative(process.cwd(), file)}`)
 }
 
 function pokedexIdForSet(setId: string): string {
   return `champions-regular-roster-${setId.toLowerCase()}`
 }
 
-interface Options {
-  baseSetId?: string
-  additions: string[]
-  preliminary: boolean
-}
-
 function parseOptions(flags: string[]): Options {
-  const options: Options = { additions: [], preliminary: false }
+  const options: Options = { additions: [], addFromRom: false, preliminary: false }
 
   for (let i = 0; i < flags.length; i++) {
     const flag = flags[i]
@@ -70,10 +80,17 @@ function parseOptions(flags: string[]): Options {
       options.preliminary = true
       continue
     }
+    if (flag === '--add-from-rom') {
+      options.addFromRom = true
+      continue
+    }
     const value = flags[++i]
     if (value === undefined) throw new Error(`Missing value for ${flag}`)
     if (flag === '--base') options.baseSetId = value
-    else if (flag === '--add')
+    else if (flag === '--release-date') {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error(`Not a YYYY-MM-DD date: ${value}`)
+      options.releaseDate = value
+    } else if (flag === '--add')
       options.additions = value
         .split(',')
         .map((pid) => pid.trim())
@@ -81,37 +98,43 @@ function parseOptions(flags: string[]): Options {
     else throw new Error(`Unknown option: ${flag}`)
   }
 
+  if (options.addFromRom && !options.baseSetId) {
+    throw new Error('--add-from-rom needs --base: without it the whole ROM roster is used')
+  }
+
   return options
 }
 
-/** Entries of a previously generated roster, in the order that file lists them. */
+/** Entries of a previous roster in its own order, without its `isNew` marks. */
 function readBaseEntries(baseSetId: string): PokedexEntry[] {
   const file = path.join(POKEDEXES_DIR, `${pokedexIdForSet(baseSetId)}.json`)
   if (!fs.existsSync(file)) throw new Error(`No roster for base set ${baseSetId}: ${file}`)
-  return readJson<{ entries: PokedexEntry[] }>(file).entries
+  return readJson<{ entries: PokedexEntry[] }>(file).entries.map(
+    ({ isNew: _isNew, ...entry }) => entry,
+  )
 }
 
-/** Entries for explicitly added Pokémon, read from their own dataset records. */
-function readAddedEntries(pids: string[]): PokedexEntry[] {
-  return pids.map((pid) => {
-    const file = path.join(POKEMON_DIR, `${pid}.json`)
-    if (!fs.existsSync(file)) throw new Error(`Unknown Pokémon "${pid}": ${file} does not exist`)
-    const pokemon = readJson<{ dexNum: number; isForm: boolean }>(file)
-    return { pid, dexNum: pokemon.dexNum, isForm: pokemon.isForm }
-  })
+function readRomRoster(): string[] {
+  return readJson<{ pokemon: string[] }>(CHAMPIONS_ROSTER).pokemon
+}
+
+/** An entry built from the Pokémon's own dataset record. */
+function entryFor(pid: string, extra: Partial<PokedexEntry> = {}): PokedexEntry {
+  const file = path.join(POKEMON_DIR, `${pid}.json`)
+  if (!fs.existsSync(file)) throw new Error(`Unknown Pokémon "${pid}": ${file} does not exist`)
+  const pokemon = readJson<{ dexNum: number; isForm: boolean }>(file)
+  return { pid, dexNum: pokemon.dexNum, isForm: pokemon.isForm, ...extra }
 }
 
 /**
- * Splice `additions` into `base` at their `indices/pokemon.json` slot, leaving
- * the base order untouched: an addition lands right after the last base entry
- * that precedes it nationally.
+ * Splice `additions` into `base` at their `indices/pokemon.json` slot, leaving the base order
+ * untouched: an addition lands right after the last entry that precedes it nationally.
  */
 function insertByNationalOrder(
   base: PokedexEntry[],
   additions: PokedexEntry[],
-  orderMap: Map<string, number>,
+  rank: (pid: string) => number,
 ): PokedexEntry[] {
-  const rank = (pid: string) => orderMap.get(pid) ?? Number.MAX_SAFE_INTEGER
   const merged = [...base]
 
   for (const addition of [...additions].sort((a, b) => rank(a.pid) - rank(b.pid))) {
@@ -122,52 +145,15 @@ function insertByNationalOrder(
   return merged
 }
 
-/** Derive the national dex number from a nid like "0003", "0666-polar", "1024". */
-function dexNumFromNid(nid: string): number {
-  const n = Number.parseInt(nid, 10)
-  if (!Number.isFinite(n)) throw new Error(`Cannot derive dexNum from nid: ${nid}`)
-  return n
-}
-
-function serializeEntry(e: PokedexEntry): string {
-  let s = `{ "pid": ${JSON.stringify(e.pid)}, "dexNum": ${e.dexNum}, "isForm": ${e.isForm}`
-  if (e.transferOnly) s += `, "transferOnly": true`
-  return `${s} }`
-}
-
-/** Build the pokedex file content with one entry per line (matches existing files). */
-function serializePokedex(
-  meta: { id: string; name: string; shortDesc: string; desc: string },
-  entries: PokedexEntry[],
-): string {
-  const lines = [
-    '{',
-    `  "id": ${JSON.stringify(meta.id)},`,
-    `  "name": ${JSON.stringify(meta.name)},`,
-    `  "shortDesc": ${JSON.stringify(meta.shortDesc)},`,
-    `  "desc": ${JSON.stringify(meta.desc)},`,
-    '  "gen": 0,',
-    '  "region": null,',
-    '  "isNational": false,',
-    '  "baseDex": null,',
-    '  "pkApiId": null,',
-    '  "entries": [',
-  ]
-  entries.forEach((entry, i) => {
-    const comma = i < entries.length - 1 ? ',' : ''
-    lines.push(`    ${serializeEntry(entry)}${comma}`)
-  })
-  lines.push('  ]', '}')
-  return `${lines.join('\n')}\n`
+/** Rewrite `key` in an object while keeping the other keys in their order (new keys go last). */
+function withKey<T>(record: Record<string, T>, key: string, value: T): Record<string, T> {
+  return { ...record, [key]: value }
 }
 
 function main(): void {
   const rawSetId = process.argv[2]
-  if (!rawSetId) {
-    console.error('Usage: bun src/scripts/generate-champions-roster.ts <SET_ID> [options]')
-    console.error("  --base <SET_ID>   build on top of that set's roster instead of the ROM dump")
-    console.error('  --add <pid,...>   Pokémon to add, at their indices/pokemon.json slot')
-    console.error('  --preliminary     note in `desc` that the announced additions are incomplete')
+  if (!rawSetId || rawSetId.startsWith('--')) {
+    console.error(USAGE)
     process.exit(1)
   }
 
@@ -175,89 +161,77 @@ function main(): void {
   const setUpper = rawSetId.toUpperCase()
   const pokedexId = pokedexIdForSet(rawSetId)
 
-  const preliminaryNote = options.preliminary
-    ? ` This list is preliminary: only part of the Regulation Set ${setUpper} additions have been announced, so it grows as the remaining Pokémon are revealed.`
-    : ''
-  const meta = {
-    id: pokedexId,
-    name: `Recruiting Ranch - Regular Roster ${setUpper}`,
-    shortDesc: `List of Pokémon eligible for battle in Pokémon Champions Regulation Set ${setUpper}.`,
-    desc: `Regular Roster ${setUpper} features all Pokémon (and forms) eligible for battle in Regulation Set ${setUpper}. This includes all recruitable and transfer-only Pokémon in the Regulation Set.${preliminaryNote}`,
-  }
-
-  // 1. Load the global ordering.
   const order = readJson<string[]>(POKEMON_INDEX)
   const orderMap = new Map(order.map((pid, i) => [pid, i]))
+  const rank = (pid: string) => orderMap.get(pid) ?? Number.MAX_SAFE_INTEGER
 
-  // 2. Build the base entries, either from a previous set or from the ROM dump.
+  // 1. Base entries: a previous set, or the whole ROM roster.
   let entries: PokedexEntry[]
   if (options.baseSetId) {
     entries = readBaseEntries(options.baseSetId)
     console.log(`[base]  ${pokedexIdForSet(options.baseSetId)} (${entries.length} entries)`)
   } else {
-    const champions = readJson<{ pokemon: string[] }>(CHAMPIONS_ROSTER).pokemon.map((id) =>
-      readJson<ChampionsPokemon>(path.join(POKEMON_DIR, `${id}.json`)),
+    const rom = readRomRoster()
+    const unindexed = rom.filter((pid) => !orderMap.has(pid))
+    if (unindexed.length > 0) {
+      console.warn(`[warn] not in indices/pokemon.json (placed last): ${unindexed.join(', ')}`)
+    }
+    entries = [...rom].sort((a, b) => rank(a) - rank(b)).map((pid) => entryFor(pid))
+  }
+
+  // 2. Additions, marked as new in this set.
+  const known = new Set(entries.map((entry) => entry.pid))
+  const additions = [...options.additions]
+  if (options.addFromRom) {
+    for (const pid of readRomRoster()) {
+      if (!known.has(pid) && !additions.includes(pid)) additions.push(pid)
+    }
+  }
+  const duplicates = additions.filter((pid) => known.has(pid))
+  if (duplicates.length > 0) throw new Error(`Already in the roster: ${duplicates.join(', ')}`)
+  if (additions.length > 0) {
+    entries = insertByNationalOrder(
+      entries,
+      additions.map((pid) => entryFor(pid, { isNew: true })),
+      rank,
     )
-    const missing: string[] = []
-    const sorted = [...champions].sort((a, b) => {
-      const ai = orderMap.get(a.id)
-      const bi = orderMap.get(b.id)
-      if (ai === undefined) missing.push(a.id)
-      if (bi === undefined) missing.push(b.id)
-      return (ai ?? Number.MAX_SAFE_INTEGER) - (bi ?? Number.MAX_SAFE_INTEGER)
-    })
-    if (missing.length > 0) {
-      console.warn(
-        `[warn] ${[...new Set(missing)].length} Pokémon not found in pokemon index (placed last): ${[...new Set(missing)].join(', ')}`,
-      )
-    }
-    entries = sorted.map((p) => ({
-      pid: p.id,
-      dexNum: dexNumFromNid(p.nid),
-      isForm: p.isForm,
-    }))
+    console.log(`[add]   ${additions.length}: ${additions.join(', ')}`)
   }
 
-  // 3. Splice in the explicitly announced additions.
-  if (options.additions.length > 0) {
-    const known = new Set(entries.map((entry) => entry.pid))
-    const duplicates = options.additions.filter((pid) => known.has(pid))
-    if (duplicates.length > 0) {
-      throw new Error(`Already in the roster: ${duplicates.join(', ')}`)
-    }
-    entries = insertByNationalOrder(entries, readAddedEntries(options.additions), orderMap)
-    console.log(`[add]   ${options.additions.join(', ')}`)
-  }
+  // 3. The Pokédex record (no text: that goes to the locale file).
+  writeJson(path.join(POKEDEXES_DIR, `${pokedexId}.json`), {
+    id: pokedexId,
+    gen: 0,
+    region: null,
+    isNational: false,
+    baseDex: null,
+    pkApiId: null,
+    ...(options.releaseDate ? { releaseDate: options.releaseDate } : {}),
+    entries,
+  })
+  console.log(`        ${entries.length} entries`)
 
-  // 4. Write the pokedex file.
-  const pokedexFile = path.join(POKEDEXES_DIR, `${pokedexId}.json`)
-  fs.writeFileSync(pokedexFile, serializePokedex(meta, entries))
-  console.log(`[write] ${path.relative(process.cwd(), pokedexFile)} (${entries.length} entries)`)
+  // 4. English name and descriptions.
+  const preliminaryNote = options.preliminary
+    ? ` This list is preliminary: only part of the Regulation Set ${setUpper} additions have been announced, so it grows as the remaining Pokémon are revealed.`
+    : ''
+  const i18n = readJson<Record<string, unknown>>(POKEDEXES_I18N)
+  writeJson(
+    POKEDEXES_I18N,
+    withKey(i18n, pokedexId, {
+      name: `Recruiting Ranch - Regular Roster ${setUpper}`,
+      shortDesc: `List of Pokémon eligible for battle in Pokémon Champions Regulation Set ${setUpper}.`,
+      desc: `Regular Roster ${setUpper} features all Pokémon (and forms) eligible for battle in Regulation Set ${setUpper}. This includes all recruitable and transfer-only Pokémon in the Regulation Set.${preliminaryNote}`,
+    }),
+  )
 
-  // 5. Register in indices/pokedexes.json (one entry per line, matches existing format).
+  // 5. Register the id.
   const pokedexIndex = readJson<string[]>(POKEDEXES_INDEX)
-  if (!pokedexIndex.includes(pokedexId)) {
-    pokedexIndex.push(pokedexId)
-    const content = `[\n${pokedexIndex.map((s) => `  ${JSON.stringify(s)}`).join(',\n')}\n]\n`
-    fs.writeFileSync(POKEDEXES_INDEX, content)
-    console.log(`[update] ${path.relative(process.cwd(), POKEDEXES_INDEX)}`)
-  } else {
-    console.log(`[skip] ${pokedexId} already in indices/pokedexes.json`)
-  }
+  if (!pokedexIndex.includes(pokedexId)) writeJson(POKEDEXES_INDEX, [...pokedexIndex, pokedexId])
 
-  // 6. Register in games/champions.json `pokedexes` (preserve file formatting via inline replace).
-  const gameRaw = fs.readFileSync(CHAMPIONS_GAME, 'utf8')
-  const game = JSON.parse(gameRaw) as { pokedexes: string[] }
+  const game = readJson<{ pokedexes: string[] }>(CHAMPIONS_GAME)
   if (!game.pokedexes.includes(pokedexId)) {
-    const next = [...game.pokedexes, pokedexId]
-    const inline = `[${next.map((s) => JSON.stringify(s)).join(', ')}]`
-    const replaced = gameRaw.replace(/("pokedexes":\s*)\[[^\]]*\]/, `$1${inline}`)
-    if (replaced === gameRaw)
-      throw new Error('Could not locate "pokedexes" array in champions.json')
-    fs.writeFileSync(CHAMPIONS_GAME, replaced)
-    console.log(`[update] ${path.relative(process.cwd(), CHAMPIONS_GAME)}`)
-  } else {
-    console.log(`[skip] ${pokedexId} already in games/champions.json`)
+    writeJson(CHAMPIONS_GAME, { ...game, pokedexes: [...game.pokedexes, pokedexId] })
   }
 }
 
