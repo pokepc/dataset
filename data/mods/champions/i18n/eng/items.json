@@ -92,6 +92,9 @@
   "mentalherb": {
     "desc": "Cures the holder of the Infatuated, Taunted, Unable to\nRepeat, Move Disabled, Healing Prevented, and Encore\nstatuses. Disappears for the duration of the battle after a\nsingle use."
   },
+  "choiceband": {
+    "desc": "Boosts the holder's Attack stat by 50%. However, once\nthe holder uses a move, it becomes unable to use any\nother move but that one until it switches out of battle."
+  },
   "kingsrock": {
     "desc": "When the holder deals damage with its moves, there is a\n10% chance that targets will flinch."
   },
@@ -182,6 +185,12 @@
   "lifeorb": {
     "desc": "Boosts the power of the holder's moves by 30%.\nHowever, the holder also loses 1/10 of its max HP\neach time it successfully lands an attack."
   },
+  "toxicorb": {
+    "desc": "Badly poisons the holder at the end of the turn."
+  },
+  "flameorb": {
+    "desc": "Burns the holder at the end of the turn."
+  },
   "focussash": {
     "desc": "If the holder has full HP and takes damage from a move\nthat would knock it out in one hit, it will endure the hit\nwith 1 HP. Disappears for the duration of the battle after\na single use."
   },
@@ -215,6 +224,9 @@
   "bigroot": {
     "desc": "Boosts the amount of HP restored through HP-absorbing\nmoves by 30%. HP restored by moves such as Ingrain\nand Strength Sap will also be boosted by 30%."
   },
+  "choicespecs": {
+    "desc": "Boosts the holder's Sp. Atk stat by 50%. However, once\nthe holder uses a move, it becomes unable to use any\nother move but that one until it switches out of battle."
+  },
   "rockyhelmet": {
     "desc": "When the holder is hit by a contact move, the attacker\ntakes damage equal to 1/6 of its max HP."
   },
@@ -232,6 +244,12 @@
   },
   "normalgem": {
     "desc": "Boosts the power of the holder's Normal-type moves by\n30%. Disappears for the duration of the battle after a\nsingle use."
+  },
+  "weaknesspolicy": {
+    "desc": "Boosts the holder's Attack and Sp. Atk stats by 2\nstages when the holder is hit with a supereffective\nmove. Disappears for the duration of the battle after\na single use."
+  },
+  "assaultvest": {
+    "desc": "Boosts the holder's Sp. Def stat by 50%. However,\nthe holder also becomes unable to use status moves."
   },
   "gengarite": {
     "desc": "A held item that allows Gengar to Mega Evolve."
@@ -311,6 +329,12 @@
   "garchompite": {
     "desc": "A held item that allows Garchomp to Mega Evolve into\nMega Garchomp."
   },
+  "latiasite": {
+    "desc": "A held item that allows Latias to Mega Evolve."
+  },
+  "latiosite": {
+    "desc": "A held item that allows Latios to Mega Evolve."
+  },
   "roseliberry": {
     "desc": "Halves the damage taken when the holder is hit with a\nsupereffective Fairy-type move. Disappears for the\nduration of the battle after a single use."
   },
@@ -362,6 +386,9 @@
   "beedrillite": {
     "desc": "A held item that allows Beedrill to Mega Evolve."
   },
+  "adrenalineorb": {
+    "desc": "Boosts the holder's Speed stat by 1 stage when the\nholder is on the receiving end of Intimidate. Disappears\nfor the duration of the battle after a single use."
+  },
   "terrainextender": {
     "desc": "When the holder creates terrain with its moves or\nAbility, the duration is extended by 3 turns.\n(Total duration: 8 turns)"
   },
@@ -376,6 +403,9 @@
   },
   "grassyseed": {
     "desc": "Boosts the holder's Defense stat by 1 stage on Grassy\nTerrain. Disappears for the duration of the battle after a\nsingle use."
+  },
+  "mirrorherb": {
+    "desc": "When an opponent's stats are boosted, this item allows\nthe holder to boost its own stats in the exact same way.\nDisappears for the duration of the battle after a single use."
   },
   "fairyfeather": {
     "desc": "Boosts the power of the holder's Fairy-type moves\nby 20%."
@@ -455,6 +485,9 @@
   "falinksite": {
     "desc": "A held item that allows Falinks to Mega Evolve."
   },
+  "heatranite": {
+    "desc": "A held item that allows Heatran to Mega Evolve."
+  },
   "raichunitex": {
     "desc": "A held item that allows Raichu to Mega Evolve into\nMega Raichu X. It has no effect on Alolan Raichu."
   },
@@ -493,6 +526,9 @@
   },
   "baxcalibrite": {
     "desc": "A held item that allows Baxcalibur to Mega Evolve."
+  },
+  "tatsugirinite": {
+    "desc": "A held item that allows Tatsugiri to Mega Evolve."
   },
   "glimmoranite": {
     "desc": "A held item that allows Glimmora to Mega Evolve."

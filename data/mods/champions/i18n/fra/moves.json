@@ -194,9 +194,6 @@
   "transform": {
     "desc": "Le lanceur prend l'apparence de l'adversaire.\nToutes les caractéristiques de ce dernier,\nà l'exception de ses PV, sont également dupliquées."
   },
-  "spore": {
-    "desc": "Endort l'adversaire.\nN'affecte pas les Pokémon de type Plante."
-  },
   "acidarmor": {
     "desc": "Augmente la Défense du lanceur de 2 crans."
   },
@@ -210,7 +207,10 @@
     "desc": "Le lanceur récupère tous ses PV, ses altérations de statut sont\nsoignées, et il s'endort pendant 2 tours.\nÉchoue si ses PV sont déjà au maximum."
   },
   "rockslide": {
-    "desc": "A 30 % de chances d'apeurer les adversaires."
+    "desc": "A 20 % de chances d'apeurer les adversaires."
+  },
+  "conversion": {
+    "desc": "Le lanceur prend le type de la première capacité de la liste\ndes capacités qu'il connaît."
   },
   "triattack": {
     "desc": "A 20 % de chances de paralyser, de brûler ou de geler\nl'adversaire."
@@ -235,6 +235,9 @@
   },
   "flail": {
     "desc": "Plus les PV restants du lanceur sont bas,\nplus cette capacité est puissante.\nLa puissance peut varier entre 20 et 200."
+  },
+  "conversion2": {
+    "desc": "Le lanceur prend un type résistant à celui de la capacité que\nla cible vient d'utiliser, de manière à ce que cette capacité\nne soit pas très efficace ou n'ait aucun effet sur lui."
   },
   "cottonspore": {
     "desc": "Baisse la Vitesse des adversaires de 2 crans.\nN'affecte pas les Pokémon de type Plante."
@@ -481,6 +484,12 @@
   },
   "dive": {
     "desc": "Le lanceur va sous l'eau lors du tour d'utilisation\nde cette capacité et attaque au tour suivant."
+  },
+  "lusterpurge": {
+    "desc": "A 50 % de chances de baisser la Défense Spéciale\nde l'adversaire de 1 cran."
+  },
+  "mistball": {
+    "desc": "A 50 % de chances de baisser l'Attaque Spéciale\nde l'adversaire de 1 cran."
   },
   "featherdance": {
     "desc": "Baisse l'Attaque de l'adversaire de 2 crans."
@@ -808,6 +817,12 @@
   },
   "doublehit": {
     "desc": "Le lanceur attaque 2 fois d'affilée."
+  },
+  "crushgrip": {
+    "desc": "Plus les PV restants de l'adversaire sont élevés,\nplus cette capacité est puissante.\nLa puissance peut varier entre 1 et 120."
+  },
+  "magmastorm": {
+    "desc": "Piège l'adversaire."
   },
   "wideguard": {
     "desc": "Le lanceur protège l'équipe des capacités touchant\ntous les alliés lors du tour d'utilisation de cette capacité."
@@ -1286,6 +1301,12 @@
   "scorchingsands": {
     "desc": "À l'utilisation, soigne le gel du lanceur.\nA 30 % de chances de brûler l'adversaire.\nSoigne le gel de l'adversaire."
   },
+  "thundercage": {
+    "desc": "Piège l'adversaire."
+  },
+  "dragonenergy": {
+    "desc": "Plus les PV restants du lanceur sont bas,\nmoins cette capacité est puissante.\nLa puissance peut varier entre 1 et 150."
+  },
   "eeriespell": {
     "desc": "Retire 3 PP à la dernière capacité utilisée par l'adversaire."
   },
@@ -1340,6 +1361,9 @@
   "luminacrash": {
     "desc": "Baisse la Défense Spéciale de l'adversaire de 2 crans."
   },
+  "orderup": {
+    "desc": "Augmente l'Attaque, la Défense ou la Vitesse du lanceur\nde 1 cran en fonction de la forme du Nigirigon qu'il a\ndans la gueule."
+  },
   "spicyextract": {
     "desc": "Baisse la Défense de l'adversaire de 2 crans\net augmente son Attaque de 2 crans."
   },
@@ -1360,6 +1384,9 @@
   },
   "mortalspin": {
     "desc": "Annule l'état « Vampigraine » et les pièges qui affectent\nle lanceur, ainsi que les effets de Picots, Pics Toxik,\nToile Gluante et Piège de Roc sur le côté allié.\nEmpoisonne les adversaires."
+  },
+  "doodle": {
+    "desc": "Le lanceur et son allié prennent le talent de l'adversaire."
   },
   "kowtowcleave": {
     "desc": "N'échoue jamais."
@@ -1455,6 +1482,6 @@
     "desc": "Empêche l'adversaire de se soigner pendant 2 tours."
   },
   "upperhand": {
-    "desc": "Apeure l'adversaire.\nÉchoue si l'adversaire n'est pas en train de préparer\nune attaque prioritaire."
+    "desc": "Apeure l'adversaire.\nPour que cette capacité fonctionne, l'adversaire doit avoir\nsélectionné une attaque prioritaire, mais ne pas avoir encore\nattaqué lors du tour d'utilisation de cette capacité."
   }
 }

@@ -44,11 +44,14 @@
   "insomnia": {
     "desc": "Le Pokémon est immunisé contre le sommeil et\nla somnolence."
   },
+  "colorchange": {
+    "desc": "Le Pokémon prend le même type que celui de la capacité\ndont il a subi des dégâts."
+  },
   "immunity": {
     "desc": "Le Pokémon est immunisé contre le poison et le poison grave."
   },
   "flashfire": {
-    "desc": "Les capacités de type Feu sont inefficaces sur ce Pokémon\net le font entrer dans l'état « Torche »."
+    "desc": "Les capacités de type Feu sont inefficaces sur ce Pokémon\net lui font obtenir un boost Feu."
   },
   "shielddust": {
     "desc": "Le Pokémon est immunisé contre les effets additionnels\ndes attaques."
@@ -63,7 +66,7 @@
     "desc": "Quand le Pokémon arrive sur le terrain, il baisse l'Attaque\ndes adversaires de 1 cran."
   },
   "shadowtag": {
-    "desc": "Le Pokémon empêche les adversaires de quitter le terrain."
+    "desc": "Le Pokémon empêche les adversaires de quitter le terrain.\nN'affecte pas les Pokémon de type Spectre."
   },
   "roughskin": {
     "desc": "Quand le Pokémon subit une capacité à contact, il inflige à\nl'adversaire des dégâts équivalents à 1/8 des PV max\nde celui-ci."
@@ -109,6 +112,9 @@
   },
   "magmaarmor": {
     "desc": "Le Pokémon est immunisé contre le gel."
+  },
+  "waterveil": {
+    "desc": "Le Pokémon est immunisé contre la brûlure."
   },
   "soundproof": {
     "desc": "Le Pokémon est immunisé contre les capacités de son."
@@ -225,7 +231,7 @@
     "desc": "Quand le Pokémon subit un coup critique, son Attaque\naugmente et atteint le 6 cran."
   },
   "unburden": {
-    "desc": "La Vitesse du Pokémon est multipliée par 2 si l'objet\nqu'il tient disparaît."
+    "desc": "La Vitesse du Pokémon est multipliée par 2 si l'objet\nqu'il tient disparaît.\nQuand le Pokémon revient dans son équipe,\nsa Vitesse revient à la normale."
   },
   "heatproof": {
     "desc": "Les dégâts des capacités de type Feu et de brûlure subis par\nle Pokémon sont réduits de moitié."
@@ -235,6 +241,9 @@
   },
   "dryskin": {
     "desc": "Les capacités de type Eau sont inefficaces sur le Pokémon\net lui rendent 1/4 de ses PV max, mais les dégâts qu'il subit\nprovenant de capacités de type Feu sont multipliés par 1,25.\nQuand il pleut, le Pokémon récupère 1/8 de ses PV max\nà la fin de chaque tour, mais quand le soleil brille,\nil perd 1/8 de ses PV max à la fin de chaque tour."
+  },
+  "download": {
+    "desc": "Le Pokémon compare la valeur de la Défense\ndes adversaires avec celle de leur Défense Spéciale.\nSi la valeur de leur Défense est plus élevée,\nl'Attaque Spéciale du Pokémon augmente de 1 cran.\nSi la valeur de leur Défense Spéciale est plus élevée,\nl'Attaque du Pokémon augmente de 1 cran."
   },
   "ironfist": {
     "desc": "La puissance des capacités de coups de poing du Pokémon\nest multipliée par 1,2."
@@ -299,8 +308,14 @@
   "filter": {
     "desc": "Le Pokémon ne subit que 3/4 des dégâts des capacités\nsuper efficaces."
   },
+  "slowstart": {
+    "desc": "Quand le Pokémon arrive sur le terrain, son Attaque\net sa Vitesse sont réduites de moitié pendant 5 tours."
+  },
   "scrappy": {
     "desc": "Le Pokémon peut toucher les Pokémon de type Spectre avec\ndes capacités de type Normal ou Combat. Il est aussi\nimmunisé contre l'intimidation."
+  },
+  "stormdrain": {
+    "desc": "Le Pokémon attire les capacités de type Eau.\nElles sont inefficaces sur lui et augmentent\nson Attaque Spéciale de 1 cran."
   },
   "icebody": {
     "desc": "Quand il neige, le Pokémon récupère 1/16 de ses PV max\nà la fin de chaque tour."
@@ -315,7 +330,7 @@
     "desc": "Quand le Pokémon arrive sur le terrain, il peut identifier l'objet\nque tient l'adversaire."
   },
   "reckless": {
-    "desc": "La puissance des capacités infligeant aussi des dégâts\nau Pokémon est multipliée par 1,2."
+    "desc": "La puissance des capacités infligeant aussi des dégâts\nau Pokémon et de celles lui infligeant des dégâts quand\nelles ratent leur cible est multipliée par 1,2."
   },
   "pickpocket": {
     "desc": "Quand le Pokémon ne tient pas d'objet et qu'il subit\nune capacité à contact, il vole celui de l'adversaire."
@@ -352,6 +367,9 @@
   },
   "multiscale": {
     "desc": "Quand les PV du Pokémon sont au maximum,\nles dégâts qu'il subit sont réduits de moitié."
+  },
+  "toxicboost": {
+    "desc": "Quand le Pokémon est empoisonné ou gravement\nempoisonné, la puissance de ses capacités physiques\nest multipliée par 2."
   },
   "harvest": {
     "desc": "Si le Pokémon utilise une Baie, il a 50 % de chances\nd'en récolter une identique à la fin de chaque tour.\nQuand le soleil brille, il récolte une Baie à coup sûr."
@@ -485,6 +503,9 @@
   "emergencyexit": {
     "desc": "Quand les PV du Pokémon tombent à la moitié ou moins,\nil revient dans son équipe."
   },
+  "watercompaction": {
+    "desc": "Quand le Pokémon subit des dégâts d'une capacité\nde type Eau, sa Défense augmente de 2 crans."
+  },
   "merciless": {
     "desc": "Quand le Pokémon attaque un adversaire empoisonné\nou gravement empoisonné, il inflige systématiquement\nun coup critique."
   },
@@ -512,6 +533,9 @@
   "disguise": {
     "desc": "Si le Pokémon devait subir des dégâts d'une capacité sous\nsa Forme Déguisée, il perd 1/8 de ses PV max à la place,\npuis prend sa Forme Démasquée."
   },
+  "battlebond": {
+    "desc": "Quand le Pokémon met un adversaire K.O. avec\nune attaque, son Attaque, son Attaque Spéciale\net sa Vitesse augmentent de 1 cran.\nCe talent ne s'active qu'une seule fois par combat."
+  },
   "corrosion": {
     "desc": "Le Pokémon est capable d'empoisonner ou de gravement\nempoisonner les Pokémon de type Acier ou Poison."
   },
@@ -528,7 +552,7 @@
     "desc": "Quand le Pokémon subit une capacité à contact,\nla Vitesse de l'adversaire baisse de 1 cran."
   },
   "receiver": {
-    "desc": "Le Pokémon obtient le talent d'un allié mis K.O."
+    "desc": "Quand un allié sur le terrain est mis K.O., le Pokémon obtient\nle même talent que lui."
   },
   "electricsurge": {
     "desc": "Quand le Pokémon arrive sur le terrain, il crée un champ\nélectrifié sur tout le terrain pendant 5 tours."
@@ -546,7 +570,7 @@
     "desc": "Au lieu d'être affecté par les baisses de stats, le Pokémon\nles renvoie au Pokémon qui a tenté de les lui infliger."
   },
   "stalwart": {
-    "desc": "Le Pokémon ignore les effets des capacités ou des talents\nqui attirent les capacités."
+    "desc": "Le Pokémon ignore les effets des capacités ou des talents\nqui attirent les capacités.\nIl peut utiliser ses capacités en ignorant les clones de sa cible."
   },
   "punkrock": {
     "desc": "La puissance des capacités de son du Pokémon est multipliée\npar 1,3.\nLes dégâts des capacités de son subis par le Pokémon\nsont réduits de moitié."
@@ -581,6 +605,12 @@
   "curiousmedicine": {
     "desc": "Quand le Pokémon arrive sur le terrain, il annule\nles changements de stats de ses alliés."
   },
+  "transistor": {
+    "desc": "Multiplie par 1,3 la puissance des capacités de type Électrik\ndu Pokémon."
+  },
+  "dragonsmaw": {
+    "desc": "Multiplie par 1,5 la puissance des capacités de type Dragon\ndu Pokémon."
+  },
   "seedsower": {
     "desc": "Quand le Pokémon subit des dégâts d'une capacité,\nil crée un champ herbu sur tout le terrain pendant 5 tours."
   },
@@ -595,6 +625,9 @@
   },
   "zerotohero": {
     "desc": "Quand le Pokémon revient dans son équipe,\nil prend sa Forme Super."
+  },
+  "commander": {
+    "desc": "Quand le Pokémon arrive sur le terrain et qu'un Oyacata allié\ns'y trouve, il entre dans sa gueule. L'Attaque, la Défense,\nl'Attaque Spéciale, la Défense Spéciale et la Vitesse de\nl'Oyacata augmentent de 2 crans."
   },
   "electromorphosis": {
     "desc": "Quand le Pokémon subit des dégâts d'une capacité,\nil obtient un boost Électrik."
@@ -613,6 +646,9 @@
   },
   "supremeoverlord": {
     "desc": "Quand le Pokémon arrive sur le terrain, la puissance de\nses capacités augmente de 10 % pour chaque Pokémon\nde son équipe mis K.O. pendant le combat.\nElle peut augmenter de 50 % au maximum."
+  },
+  "costar": {
+    "desc": "Quand le Pokémon arrive sur le terrain, il copie les changements\nde stats de son allié."
   },
   "toxicdebris": {
     "desc": "Quand le Pokémon subit les dégâts d'une capacité physique,\nil répand des pics toxiques sur le côté adverse."
@@ -649,5 +685,8 @@
   },
   "auraguard": {
     "desc": "Les dégâts des capacités à contact subis par le Pokémon\nsont réduits de moitié."
+  },
+  "specialorder": {
+    "desc": "Quand le Pokémon arrive sur le terrain, son Attaque Spéciale\naugmente de 1 cran."
   }
 }

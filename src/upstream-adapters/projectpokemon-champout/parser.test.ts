@@ -31,6 +31,9 @@ import {
   pokemonSchema,
 } from './schemas'
 
+/** Champions records the parser skips (0678003) or folds into another record (0658001). */
+const UNMAPPED_PERSONAL_IDS = new Set(['0678003', '0658001'])
+
 describe('parser helpers', () => {
   it('creates stable ascii slugs', () => {
     expect(slugify('Pok\u00e9mon\u2019s Atk/Def Swapped')).toBe('pokemons-atk-def-swapped')
@@ -154,12 +157,12 @@ describe('data generation', () => {
       },
     })
 
-    expect(data.moves).toHaveLength(835)
-    expect(data.abilities).toHaveLength(217)
-    expect(data.items).toHaveLength(166)
-    expect(data.battleStates).toHaveLength(69)
-    expect(data.pokemon).toHaveLength(477)
-    expect(data.pokemonMoves).toHaveLength(262)
+    expect(data.moves).toHaveLength(834)
+    expect(data.abilities).toHaveLength(230)
+    expect(data.items).toHaveLength(178)
+    expect(data.battleStates).toHaveLength(71)
+    expect(data.pokemon).toHaveLength(508)
+    expect(data.pokemonMoves).toHaveLength(285)
     expect(Object.keys(data.i18n).sort()).toEqual([...I18N_CODE].sort())
     expect(data.warnings).toEqual([])
     expect(warningCount.value).toBe(0)
@@ -293,7 +296,7 @@ describe('data generation', () => {
       expect(localPokemonIds.has(pokemonId)).toBe(true)
     }
     for (const championsId of personalIds) {
-      expect(mappedChampionsIds.has(championsId)).toBe(championsId !== '0678003')
+      expect(mappedChampionsIds.has(championsId)).toBe(!UNMAPPED_PERSONAL_IDS.has(championsId))
     }
 
     expect(data.pokemon.find((record) => record.id === 'blastoise-mega')).toMatchObject({

@@ -65,7 +65,7 @@
   },
   "unable-to-repeat": {
     "name": "Pas de répétition",
-    "desc": "Le Pokémon ne peut pas utiliser la même\ncapacité deux fois de suite."
+    "desc": "La même capacité ne peut pas être sélectionnée\ndeux fois de suite."
   },
   "tailwind": {
     "name": "Vent Arrière",
@@ -169,7 +169,7 @@
   },
   "bound": {
     "name": "Piégé",
-    "desc": "Le Pokémon subit des dégâts équivalents à\n1/8 de ses PV max à la fin de chaque tour,\net il ne peut pas quitter le terrain pendant\n4 à 5 tours."
+    "desc": "Pendant 4 à 5 tours, le Pokémon subit des dégâts\néquivalents à 1/8 de ses PV max à la fin\nde chaque tour.\nDe plus, il ne peut pas quitter le terrain pendant\ncette durée, sauf s'il est de type Spectre."
   },
   "rampaging": {
     "name": "Enragé",
@@ -274,5 +274,17 @@
   "micle-berry": {
     "name": "Baie Micle",
     "desc": "La Précision de la prochaine capacité utilisée\npar le Pokémon est multipliée par 1,2."
+  },
+  "fire-boost": {
+    "name": "Boost Feu",
+    "desc": "La puissance des capacités de type Feu\ndu Pokémon est multipliée par 1,5."
+  },
+  "commander": {
+    "name": "Commandant",
+    "desc": "Le Pokémon se trouve dans la gueule\nd'un Oyacata et il ne peut ni être touché\npar les capacités ni agir."
+  },
+  "commander-host": {
+    "name": "Commandant",
+    "desc": "Le Pokémon a un Nigirigon dans la gueule.\nIl ne peut plus quitter le terrain."
   }
 }

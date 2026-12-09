@@ -65,7 +65,7 @@
   },
   "unable-to-repeat": {
     "name": "Repetición anulada",
-    "desc": "El Pokémon no puede usar el mismo movimiento\ndos veces seguidas."
+    "desc": "No se puede elegir el mismo movimiento\ndos veces seguidas."
   },
   "tailwind": {
     "name": "Viento Afín",
@@ -169,7 +169,7 @@
   },
   "bound": {
     "name": "Apresado",
-    "desc": "El Pokémon pierde 12.5% de sus PS máximos al\nfinal de cada turno durante cuatro o cinco turnos\ny no puede ser cambiado por otro."
+    "desc": "El Pokémon pierde un 12.5% de sus PS máximos\nal final de cada turno durante cuatro o cinco\nturnos. Además, si no es de tipo Fantasma,\nno puede ser cambiado por otro."
   },
   "rampaging": {
     "name": "Enojado",
@@ -274,5 +274,17 @@
   "micle-berry": {
     "name": "Baya Lagro",
     "desc": "Aumenta un 20% la precisión del siguiente\nmovimiento que use el Pokémon."
+  },
+  "fire-boost": {
+    "name": "Fuego avivado",
+    "desc": "Aumenta un 50% la potencia de los movimientos\nde tipo Fuego del Pokémon."
+  },
+  "commander": {
+    "name": "Comandante",
+    "desc": "El Pokémon se metió en la boca de\nDondozo y evita todos los movimientos, pero\nno puede realizar ninguna acción."
+  },
+  "commander-host": {
+    "name": "Comandante",
+    "desc": "El Pokémon tiene un Tatsugiri en la boca y\nno puede ser cambiado por otro."
   }
 }

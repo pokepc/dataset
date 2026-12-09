@@ -92,6 +92,9 @@
   "mentalherb": {
     "desc": "Befreit den Träger von den Zuständen Anziehung,\nVerhöhner, Folgensperre, Attackenblockade,\nHeilblockade und Zugabe.\nVerschwindet nach Einsatz für die restliche Dauer\ndes Kampfs."
   },
+  "choiceband": {
+    "desc": "Erhöht den Angriff des Trägers um 50 %, aber nach dem\nersten Einsatz einer Attacke ist nur noch diese einsetzbar,\nbis der Träger ausgewechselt wird."
+  },
   "kingsrock": {
     "desc": "Verursacht der Träger mit einer Attacke Schaden,\nschreckt das Ziel mit 10%iger Wahrscheinlichkeit zurück."
   },
@@ -182,6 +185,12 @@
   "lifeorb": {
     "desc": "Erhöht die Stärke von Attacken des Trägers um 30 %,\naber mit jedem erfolgreichen Angriff verliert der Träger\n1/10 seiner maximalen KP."
   },
+  "toxicorb": {
+    "desc": "Vergiftet den Träger am Ende jeder Runde schwer."
+  },
+  "flameorb": {
+    "desc": "Fügt dem Träger am Ende jeder Runde Verbrennungen zu."
+  },
   "focussash": {
     "desc": "Erleidet der Träger bei vollen KP Schaden durch eine\nAttacke, die ihn mit einem Treffer kampfunfähig machen\nwürde, übersteht er diese mit 1 KP.\nVerschwindet nach Einsatz für die restliche Dauer\ndes Kampfs."
   },
@@ -215,6 +224,9 @@
   "bigroot": {
     "desc": "Der Träger regeneriert mit KP-stehlenden Attacken 30 %\nmehr KP als sonst.\nWirkt auch bei Verwurzler, Kraftabsorber etc."
   },
+  "choicespecs": {
+    "desc": "Erhöht den Spezial-Angriff des Trägers um 50 %,\naber nach dem ersten Einsatz einer Attacke ist nur noch\ndiese einsetzbar, bis der Träger ausgewechselt wird."
+  },
   "rockyhelmet": {
     "desc": "Fügt dem Angreifer Schaden in Höhe von 1/6 seiner\nmaximalen KP zu, wenn der Träger von einer\nKontaktattacke getroffen wird."
   },
@@ -232,6 +244,12 @@
   },
   "normalgem": {
     "desc": "Erhöht die Stärke einer Normal-Attacke um 30 %.\nVerschwindet nach Einsatz für die restliche Dauer\ndes Kampfs."
+  },
+  "weaknesspolicy": {
+    "desc": "Erhöht Angriff und Spezial-Angriff des Trägers um\n2 Stufen, wenn er von einer sehr effektiven Attacke\ngetroffen wird.\nVerschwindet nach Einsatz für die restliche Dauer\ndes Kampfs."
+  },
+  "assaultvest": {
+    "desc": "Erhöht die Spezial-Verteidigung des Trägers um 50 %,\naber verhindert, dass er Status-Attacken einsetzt."
   },
   "gengarite": {
     "desc": "Ein getragenes Item, das es Gengar ermöglicht,\neine Mega-Entwicklung durchzuführen."
@@ -311,6 +329,12 @@
   "garchompite": {
     "desc": "Ein getragenes Item, das es Knakrack ermöglicht,\neine Mega-Entwicklung zu Mega-Knakrack durchzuführen."
   },
+  "latiasite": {
+    "desc": "Ein getragenes Item, das es Latias ermöglicht,\neine Mega-Entwicklung durchzuführen."
+  },
+  "latiosite": {
+    "desc": "Ein getragenes Item, das es Latios ermöglicht,\neine Mega-Entwicklung durchzuführen."
+  },
   "roseliberry": {
     "desc": "Halbiert den Schaden einer sehr effektiven\nFeen-Attacke, von der der Träger getroffen wird.\nVerschwindet nach Einsatz für die restliche Dauer\ndes Kampfs."
   },
@@ -362,6 +386,9 @@
   "beedrillite": {
     "desc": "Ein getragenes Item, das es Bibor ermöglicht,\neine Mega-Entwicklung durchzuführen."
   },
+  "adrenalineorb": {
+    "desc": "Erhöht die Initiative des Trägers um 1 Stufe,\nwenn Bedroher auf ihn wirkt.\nVerschwindet nach Einsatz für die restliche Dauer\ndes Kampfs."
+  },
   "terrainextender": {
     "desc": "Verlängert die Dauer von Feldern, die der Träger mit\nAttacken oder Fähigkeiten erzeugt, um 3 Runden,\nsodass sie insgesamt 8 Runden anhalten."
   },
@@ -376,6 +403,9 @@
   },
   "grassyseed": {
     "desc": "Erhöht die Verteidigung des Trägers um 1 Stufe,\nwenn ein Grasfeld aktiv ist.\nVerschwindet nach Einsatz für die restliche Dauer\ndes Kampfs."
+  },
+  "mirrorherb": {
+    "desc": "Werden die Statuswerte eines Gegners erhöht,\nkopiert der Träger diese Erhöhung.\nVerschwindet nach Einsatz für die restliche Dauer\ndes Kampfs."
   },
   "fairyfeather": {
     "desc": "Erhöht die Stärke von Feen-Attacken des Trägers\num 20 %."
@@ -455,6 +485,9 @@
   "falinksite": {
     "desc": "Ein getragenes Item, das es Legios ermöglicht,\neine Mega-Entwicklung durchzuführen."
   },
+  "heatranite": {
+    "desc": "Ein getragenes Item, das es Heatran ermöglicht,\neine Mega-Entwicklung durchzuführen."
+  },
   "raichunitex": {
     "desc": "Ein getragenes Item, das es Raichu ermöglicht,\neine Mega-Entwicklung zu Mega-Raichu X durchzuführen.\nEs hat keine Wirkung auf ein Raichu in der Alola-Form."
   },
@@ -493,6 +526,9 @@
   },
   "baxcalibrite": {
     "desc": "Ein getragenes Item, das es Espinodon ermöglicht,\neine Mega-Entwicklung durchzuführen."
+  },
+  "tatsugirinite": {
+    "desc": "Ein getragenes Item, das es Nigiragi ermöglicht,\neine Mega-Entwicklung durchzuführen."
   },
   "glimmoranite": {
     "desc": "Ein getragenes Item, das es Lumiflora ermöglicht,\neine Mega-Entwicklung durchzuführen."

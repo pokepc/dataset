@@ -44,11 +44,14 @@
   "insomnia": {
     "desc": "The Pokémon cannot become drowsy or be put to sleep."
   },
+  "colorchange": {
+    "desc": "The Pokémon becomes the same type as the move that it\ntook damage from."
+  },
   "immunity": {
     "desc": "The Pokémon cannot be poisoned or badly poisoned."
   },
   "flashfire": {
-    "desc": "Fire-type moves do not work on the Pokémon. Instead, they\ngive the Pokémon the Flash Fire status."
+    "desc": "Fire-type moves do not work on the Pokémon. Instead, they\ngive the Pokémon the Fire Boost status."
   },
   "shielddust": {
     "desc": "The Pokémon is immune to additional effects from attacks."
@@ -63,7 +66,7 @@
     "desc": "When the Pokémon enters a battle, it lowers the Attack stats of\nopponents by 1 stage."
   },
   "shadowtag": {
-    "desc": "Opponents cannot be switched out of battle."
+    "desc": "Opponents cannot be switched out of battle. Ghost-type\nPokémon are unaffected."
   },
   "roughskin": {
     "desc": "When the Pokémon is hit by a contact move, the attacker takes\ndamage equal to 1/8 of its max HP."
@@ -109,6 +112,9 @@
   },
   "magmaarmor": {
     "desc": "The Pokémon cannot be frozen."
+  },
+  "waterveil": {
+    "desc": "The Pokémon cannot be burned."
   },
   "soundproof": {
     "desc": "The Pokémon is immune to sound-based moves."
@@ -225,7 +231,7 @@
     "desc": "Boosts the Pokémon's Attack stat to its sixth stage when the\nPokémon takes a critical hit."
   },
   "unburden": {
-    "desc": "Doubles the Pokémon's Speed stat when its held item is\nconsumed or lost."
+    "desc": "Doubles the Pokémon's Speed stat when its held item is\nconsumed or lost. If the Pokémon switches out of battle, its\ndoubled Speed stat returns to its usual value."
   },
   "heatproof": {
     "desc": "Halves the damage the Pokémon takes from Fire-type moves\nand from being burned."
@@ -235,6 +241,9 @@
   },
   "dryskin": {
     "desc": "Water-type moves do not work on the Pokémon. Instead, they\nrestore 1/4 of its max HP. However, the Pokémon takes 25%\nmore damage from Fire-type moves. The Pokémon has 1/8 of\nits max HP restored at the end of every turn in rain, but it loses\n1/8 of its max HP at the end of every turn in harsh sunlight."
+  },
+  "download": {
+    "desc": "Boosts the Pokémon's Sp. Atk stat by 1 stage if opponents'\nDefense stats are higher than their Sp. Def stats. Boosts the\nPokémon's Attack stat by 1 stage if opponents' Sp. Def stats\nare higher than their Defense stats."
   },
   "ironfist": {
     "desc": "Boosts the power of the Pokémon's punching moves by 20%."
@@ -299,8 +308,14 @@
   "filter": {
     "desc": "Reduces the damage the Pokémon takes from supereffective\nmoves by 25%."
   },
+  "slowstart": {
+    "desc": "Halves the Pokémon's Attack and Speed stats for 5 turns when\nthe Pokémon enters a battle."
+  },
   "scrappy": {
     "desc": "The Pokémon can hit Ghost types with Normal- and\nFighting-type moves. It is also unaffected by Intimidate."
+  },
+  "stormdrain": {
+    "desc": "The Pokémon draws in all Water-type moves. These moves do\nnot work on the Pokémon. Instead, they boost its Sp. Atk stat by\n1 stage."
   },
   "icebody": {
     "desc": "The Pokémon has 1/16 of its max HP restored at the end of\nevery turn in snow."
@@ -352,6 +367,9 @@
   },
   "multiscale": {
     "desc": "Halves the damage the Pokémon takes while its HP is full."
+  },
+  "toxicboost": {
+    "desc": "Doubles the power of the Pokémon's physical moves if the\nPokémon is poisoned or badly poisoned."
   },
   "harvest": {
     "desc": "If the Pokémon has used a Berry, it has a 50% chance of creating\nanother one at the end of every turn. In harsh sunlight, the\nPokémon will definitely create a Berry."
@@ -485,6 +503,9 @@
   "emergencyexit": {
     "desc": "The Pokémon switches out of battle when its HP drops to 1/2 or\nless of its max."
   },
+  "watercompaction": {
+    "desc": "When the Pokémon takes damage from a Water-type move, its\nDefense stat is boosted by 2 stages."
+  },
   "merciless": {
     "desc": "The Pokémon's attacks become critical hits if the target is\npoisoned or badly poisoned."
   },
@@ -512,6 +533,9 @@
   "disguise": {
     "desc": "When the Pokémon is in its Disguised Form and would take\ndamage from a move, it loses 1/8 of its max HP instead of\ntaking the damage, then changes into its Busted Form."
   },
+  "battlebond": {
+    "desc": "When the Pokémon knocks out a target with an attack, its\nAttack, Sp. Atk, and Speed stats are boosted by 1 stage.\nThis Ability is triggered only once per battle."
+  },
   "corrosion": {
     "desc": "The Pokémon can poison or badly poison targets even if they're\nSteel or Poison types."
   },
@@ -528,7 +552,7 @@
     "desc": "When the Pokémon is hit by a contact move, the attacker's\nSpeed stat is lowered by 1 stage."
   },
   "receiver": {
-    "desc": "The Pokémon changes its Ability to match that of a\ndefeated ally."
+    "desc": "When an ally on the field is defeated, the Pokémon changes its\nAbility to match that of its ally."
   },
   "electricsurge": {
     "desc": "Turns the entire field into Electric Terrain for 5 turns when the\nPokémon enters a battle."
@@ -546,7 +570,7 @@
     "desc": "Instead of being affected by stat-lowering effects, the Pokémon\nbounces them back at whichever Pokémon caused them."
   },
   "stalwart": {
-    "desc": "The Pokémon ignores the effects of Abilities and moves that\ndraw in moves."
+    "desc": "The Pokémon ignores the effects of Abilities and moves that\ndraw in moves. When using its moves, the Pokémon ignores the\neffects of targets' substitutes."
   },
   "punkrock": {
     "desc": "Boosts the power of the Pokémon's sound-based moves\nby 30% and halves the damage the Pokémon takes from\nsound-based moves."
@@ -581,6 +605,12 @@
   "curiousmedicine": {
     "desc": "When the Pokémon enters a battle, it removes all stat changes\nfrom its allies."
   },
+  "transistor": {
+    "desc": "Boosts the power of the Pokémon's Electric-type moves by 30%."
+  },
+  "dragonsmaw": {
+    "desc": "Boosts the power of the Pokémon's Dragon-type moves by 50%."
+  },
   "seedsower": {
     "desc": "Turns the entire field into Grassy Terrain for 5 turns when the\nPokémon takes damage from moves."
   },
@@ -595,6 +625,9 @@
   },
   "zerotohero": {
     "desc": "The Pokémon changes into its Hero Form when it switches out\nof battle."
+  },
+  "commander": {
+    "desc": "When the Pokémon enters a battle, it goes inside the mouth of\nan ally Dondozo if one is on the field. The Dondozo's Attack,\nDefense, Sp. Atk, Sp. Def, and Speed stats are boosted by 2\nstages."
   },
   "electromorphosis": {
     "desc": "When the Pokémon takes damage from a move, it gains the\nElectric Boost status."
@@ -613,6 +646,9 @@
   },
   "supremeoverlord": {
     "desc": "When the Pokémon enters a battle, the power of its moves is\nboosted by 10% for each Pokémon in its party that has been\ndefeated in the battle already. The maximum boost is 50%."
+  },
+  "costar": {
+    "desc": "When the Pokémon enters a battle, it copies an ally's stat\nchanges."
   },
   "toxicdebris": {
     "desc": "When the Pokémon takes damage from a physical move, it\ngives the opponent's side the Toxic Spikes status."
@@ -646,5 +682,8 @@
   },
   "auraguard": {
     "desc": "Halves the damage the Pokémon takes from contact moves."
+  },
+  "specialorder": {
+    "desc": "When the Pokémon enters a battle, its Sp. Atk stat is boosted\nby 1 stage."
   }
 }

@@ -125,7 +125,9 @@
     "id": "colorchange",
     "psName": "Color Change",
     "gen": 3,
-    "tags": ["type-change"]
+    "tags": ["type-change"],
+    "championsId": "16",
+    "pokeApiId": 16
   },
   {
     "id": "immunity",
@@ -322,7 +324,9 @@
     "id": "waterveil",
     "psName": "Water Veil",
     "gen": 3,
-    "tags": ["status-immunity"]
+    "tags": ["status-immunity"],
+    "championsId": "41",
+    "pokeApiId": 41
   },
   {
     "id": "magnetpull",
@@ -691,7 +695,9 @@
     "id": "download",
     "psName": "Download",
     "tags": ["stat-boost"],
-    "gen": 4
+    "gen": 4,
+    "championsId": "88",
+    "pokeApiId": 88
   },
   {
     "id": "ironfist",
@@ -877,7 +883,9 @@
     "id": "slowstart",
     "psName": "Slow Start",
     "tags": ["handicap"],
-    "gen": 4
+    "gen": 4,
+    "championsId": "112",
+    "pokeApiId": 112
   },
   {
     "id": "scrappy",
@@ -892,7 +900,9 @@
     "psName": "Storm Drain",
     "immunities": ["water"],
     "tags": ["ally-helper", "heal", "stat-boost"],
-    "gen": 4
+    "gen": 4,
+    "championsId": "114",
+    "pokeApiId": 114
   },
   {
     "id": "icebody",
@@ -1064,7 +1074,9 @@
     "id": "toxicboost",
     "psName": "Toxic Boost",
     "gen": 5,
-    "tags": ["move-boost"]
+    "tags": ["move-boost"],
+    "championsId": "137",
+    "pokeApiId": 137
   },
   {
     "id": "flareboost",
@@ -1503,7 +1515,9 @@
     "id": "watercompaction",
     "psName": "Water Compaction",
     "gen": 7,
-    "tags": ["stat-boost"]
+    "tags": ["stat-boost"],
+    "championsId": "195",
+    "pokeApiId": 195
   },
   {
     "id": "merciless",
@@ -1611,7 +1625,9 @@
     "id": "battlebond",
     "psName": "Battle Bond",
     "gen": 7,
-    "tags": ["species-specific", "stat-boost"]
+    "tags": ["species-specific", "stat-boost"],
+    "championsId": "210",
+    "pokeApiId": 210
   },
   {
     "id": "powerconstruct",
@@ -1970,13 +1986,17 @@
     "id": "transistor",
     "psName": "Transistor",
     "gen": 8,
-    "tags": ["move-boost"]
+    "tags": ["move-boost"],
+    "championsId": "262",
+    "pokeApiId": 262
   },
   {
     "id": "dragonsmaw",
     "psName": "Dragon's Maw",
     "gen": 8,
-    "tags": ["move-boost"]
+    "tags": ["move-boost"],
+    "championsId": "263",
+    "pokeApiId": 263
   },
   {
     "id": "chillingneigh",
@@ -2083,7 +2103,9 @@
     "id": "commander",
     "psName": "Commander",
     "gen": 9,
-    "tags": ["ally-helper", "species-specific", "stat-boost"]
+    "tags": ["ally-helper", "species-specific", "stat-boost"],
+    "championsId": "279",
+    "pokeApiId": 279
   },
   {
     "id": "electromorphosis",
@@ -2185,7 +2207,9 @@
     "id": "costar",
     "psName": "Costar",
     "gen": 9,
-    "tags": ["ally-helper", "stat-boost"]
+    "tags": ["ally-helper", "stat-boost"],
+    "championsId": "294",
+    "pokeApiId": 294
   },
   {
     "id": "toxicdebris",
@@ -2350,5 +2374,13 @@
     "tags": ["defense"],
     "championsId": "319",
     "pokeApiId": 314
+  },
+  {
+    "id": "specialorder",
+    "psName": "Special Order",
+    "gen": 9,
+    "tags": ["species-specific", "stat-boost"],
+    "championsId": "320",
+    "pokeApiId": null
   }
 ]

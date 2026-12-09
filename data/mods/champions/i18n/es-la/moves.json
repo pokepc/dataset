@@ -194,9 +194,6 @@
   "transform": {
     "desc": "Transforma al usuario en el mismo Pokémon que el objetivo.\nCopia todos los valores de las características del objetivo a\nexcepción de los PS."
   },
-  "spore": {
-    "desc": "Duerme al objetivo. No afecta a los Pokémon de tipo Planta."
-  },
   "acidarmor": {
     "desc": "Aumenta dos niveles la Defensa del usuario."
   },
@@ -210,7 +207,10 @@
     "desc": "Restaura todos los PS y elimina todos los problemas de\nestado del usuario, pero lo duerme durante dos turnos.\nFalla si el usuario tiene los PS al máximo."
   },
   "rockslide": {
-    "desc": "Tiene una probabilidad del 30% de atemorizar al objetivo."
+    "desc": "Tiene una probabilidad del 20% de atemorizar al objetivo."
+  },
+  "conversion": {
+    "desc": "Cambia el tipo del usuario al tipo del primer movimiento\nen su lista."
   },
   "triattack": {
     "desc": "Tiene una probabilidad del 20% de paralizar, quemar\no congelar al objetivo."
@@ -234,13 +234,16 @@
     "desc": "Sacrifica un 50% de los PS máximos del usuario para provocar\nel estado Maldición en el objetivo."
   },
   "flail": {
-    "desc": "Tiene mayor potencia entre menos PS tenga el usuario,\ncon un rango entre 20 y 200."
+    "desc": "Tiene mayor potencia entre menos PS le queden al usuario,\ncon un rango entre 20 y 200."
+  },
+  "conversion2": {
+    "desc": "Cambia el tipo del usuario para que el tipo del último\nmovimiento usado por el objetivo resulte poco eficaz\no no tenga efecto."
   },
   "cottonspore": {
     "desc": "Reduce dos niveles la Velocidad del objetivo. No afecta a\nlos Pokémon de tipo Planta."
   },
   "reversal": {
-    "desc": "Tiene mayor potencia entre menos PS tenga el usuario,\ncon un rango entre 20 y 200."
+    "desc": "Tiene mayor potencia entre menos PS le queden al usuario,\ncon un rango entre 20 y 200."
   },
   "spite": {
     "desc": "Reduce 4 PP del último movimiento que usó el objetivo."
@@ -471,7 +474,7 @@
     "desc": "Causa una cantidad de daño equivalente a la diferencia entre\nlos PS restantes del objetivo y los del usuario. Falla si el \nobjetivo tiene los mismos PS que el usuario o menos."
   },
   "eruption": {
-    "desc": "Tiene menor potencia entre menos PS tenga el usuario,\ncon un rango entre 1 y 150."
+    "desc": "Tiene menor potencia entre menos PS le queden al usuario,\ncon un rango entre 1 y 150."
   },
   "skillswap": {
     "desc": "Intercambia las habilidades del usuario y el objetivo."
@@ -481,6 +484,12 @@
   },
   "dive": {
     "desc": "El usuario adquiere el estado Sumergido en el turno en el que\nusa este movimiento y ataca en el siguiente."
+  },
+  "lusterpurge": {
+    "desc": "Tiene una probabilidad del 50% de reducir un nivel\nla Defensa Especial del objetivo."
+  },
+  "mistball": {
+    "desc": "Tiene una probabilidad del 50% de reducir un nivel\nel Ataque Especial del objetivo."
   },
   "featherdance": {
     "desc": "Reduce dos niveles el Ataque del objetivo."
@@ -534,7 +543,7 @@
     "desc": "Aumenta un nivel la Defensa y la Defensa Especial del usuario."
   },
   "waterspout": {
-    "desc": "Tiene menor potencia entre menos PS tenga el usuario,\ncon un rango entre 1 y 150."
+    "desc": "Tiene menor potencia entre menos PS le queden al usuario,\ncon un rango entre 1 y 150."
   },
   "shadowpunch": {
     "desc": "Nunca falla."
@@ -808,6 +817,12 @@
   },
   "doublehit": {
     "desc": "Ataca dos veces seguidas."
+  },
+  "crushgrip": {
+    "desc": "Tiene mayor potencia entre más PS le queden al objetivo,\ncon un rango entre 1 y 120."
+  },
+  "magmastorm": {
+    "desc": "Provoca el estado Apresado en el objetivo."
   },
   "wideguard": {
     "desc": "Protege al usuario y a sus aliados de los movimientos que\nafectarían a todos los aliados durante ese turno."
@@ -1286,6 +1301,12 @@
   "scorchingsands": {
     "desc": "Tiene una probabilidad del 30% de quemar al objetivo.\nElimina la congelación del usuario y el objetivo."
   },
+  "thundercage": {
+    "desc": "Provoca el estado Apresado en el objetivo."
+  },
+  "dragonenergy": {
+    "desc": "Tiene menor potencia entre menos PS le queden al usuario,\ncon un rango entre 1 y 150."
+  },
   "eeriespell": {
     "desc": "Reduce 3 PP del último movimiento que usó el objetivo."
   },
@@ -1340,6 +1361,9 @@
   "luminacrash": {
     "desc": "Reduce dos niveles la Defensa Especial del objetivo."
   },
+  "orderup": {
+    "desc": "Aumenta un nivel el Ataque, la Defensa o la Velocidad del\nusuario. La característica que aumenta viene determinada por\nla forma del Tatsugiri que el usuario lleve en la boca."
+  },
   "spicyextract": {
     "desc": "Reduce dos niveles la Defensa y aumenta dos niveles el Ataque\ndel objetivo."
   },
@@ -1350,7 +1374,7 @@
     "desc": "Elimina el campo activo en el terreno de combate."
   },
   "glaiverush": {
-    "desc": "El usuario adquiere el estado Vulnerable hasta que vuelve a\nactuar."
+    "desc": "El usuario adquiere el estado Vulnerable hasta que vuelve\na actuar.\n"
   },
   "revivalblessing": {
     "desc": "Revive a un Pokémon del equipo del usuario que se haya\ndebilitado y le restaura el 50% de sus PS máximos."
@@ -1360,6 +1384,9 @@
   },
   "mortalspin": {
     "desc": "Elimina los estados Apresado y Drenadoras del usuario, así\ncomo los estados Púas, Púas tóxicas, Red Pegajosa y Trampa\nde Rocas en el lado del usuario. Envenena al objetivo."
+  },
+  "doodle": {
+    "desc": "Sustituye las habilidades del usuario y sus aliados por\nla del objetivo."
   },
   "kowtowcleave": {
     "desc": "Nunca falla."
@@ -1437,7 +1464,7 @@
     "desc": "Tiene una probabilidad del 30% de que su potencia\nse duplique."
   },
   "hardpress": {
-    "desc": "Tiene mayor potencia entre más PS tenga el objetivo,\ncon un rango entre 1 y 100."
+    "desc": "Tiene mayor potencia entre menos PS le queden al objetivo,\ncon un rango entre 1 y 100."
   },
   "dragoncheer": {
     "desc": "Provoca el estado Más Críticos +1 en los aliados. Si son\nde tipo Dragón, les provoca el estado Más Críticos +2."
@@ -1455,6 +1482,6 @@
     "desc": "Provoca el estado Curación anulada en el objetivo durante\ndos turnos."
   },
   "upperhand": {
-    "desc": "Atemoriza al objetivo. Falla si el objetivo no va a usar\nun ataque de prioridad alta."
+    "desc": "Atemoriza al objetivo. Falla si el objetivo no seleccionó\nun ataque de prioridad alta o si ya atacó en ese turno."
   }
 }

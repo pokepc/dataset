@@ -194,9 +194,6 @@
   "transform": {
     "desc": "Il Pokémon si trasforma nel bersaglio, copiandone le statistiche\nma non i PS."
   },
-  "spore": {
-    "desc": "Il Pokémon causa lo stato Sonno al bersaglio.\nNon ha effetto sui Pokémon di tipo Erba."
-  },
   "acidarmor": {
     "desc": "Il Pokémon aumenta di 2 gradi la sua Difesa."
   },
@@ -210,7 +207,10 @@
     "desc": "Il Pokémon recupera tutti i PS e guarisce dai problemi di stato,\nma entra nello stato Sonno per 2 turni. Se il Pokémon ha tutti\ni PS, la mossa fallisce."
   },
   "rockslide": {
-    "desc": "Il Pokémon ha il 30% di probabilità di far tentennare\nil bersaglio."
+    "desc": "Il Pokémon ha il 20% di probabilità di far tentennare\nil bersaglio."
+  },
+  "conversion": {
+    "desc": "Il Pokémon cambia il proprio tipo in quello della prima mossa\nche ha nella sua lista."
   },
   "triattack": {
     "desc": "Il Pokémon ha il 20% di probabilità di causare lo stato Paralisi,\nScottatura o Congelamento al bersaglio."
@@ -235,6 +235,9 @@
   },
   "flail": {
     "desc": "Più bassi sono i PS residui del Pokémon, maggiore è la potenza\ndella mossa, da un minimo di 20 a un massimo di 200."
+  },
+  "conversion2": {
+    "desc": "Il Pokémon cambia il proprio tipo in uno che lo rende\nresistente o immune all'ultima mossa usata dall'avversario."
   },
   "cottonspore": {
     "desc": "Il Pokémon riduce di 2 gradi la Velocità del bersaglio.\nNon ha effetto sui Pokémon di tipo Erba."
@@ -481,6 +484,12 @@
   },
   "dive": {
     "desc": "Il Pokémon entra nello stato Sott'acqua nel turno in cui usa\nla mossa e attacca in quello seguente."
+  },
+  "lusterpurge": {
+    "desc": "Il Pokémon ha il 50% di probabilità di ridurre di 1 grado\nla Difesa Speciale del bersaglio."
+  },
+  "mistball": {
+    "desc": "Il Pokémon ha il 50% di probabilità di ridurre di 1 grado\nl'Attacco Speciale del bersaglio."
   },
   "featherdance": {
     "desc": "Il Pokémon riduce di 2 gradi l'Attacco del bersaglio."
@@ -808,6 +817,12 @@
   },
   "doublehit": {
     "desc": "Il Pokémon colpisce 2 volte di fila."
+  },
+  "crushgrip": {
+    "desc": "Più alti sono i PS residui del bersaglio, maggiore è la potenza\ndella mossa, da un minimo di 1 a un massimo di 120."
+  },
+  "magmastorm": {
+    "desc": "Il Pokémon causa lo stato Imprigionamento al bersaglio."
   },
   "wideguard": {
     "desc": "Il Pokémon protegge sé stesso e l'alleato dalle mosse che\ncolpiscono tutti gli alleati durante il turno in corso."
@@ -1286,6 +1301,12 @@
   "scorchingsands": {
     "desc": "Il Pokémon ha il 30% di probabilità di causare lo stato\nScottatura al bersaglio. Sia il Pokémon che il bersaglio\nguariscono dallo stato Congelamento."
   },
+  "thundercage": {
+    "desc": "Il Pokémon causa lo stato Imprigionamento al bersaglio."
+  },
+  "dragonenergy": {
+    "desc": "Più bassi sono i PS residui del Pokémon, minore è la potenza\ndella mossa, da un minimo di 1 a un massimo di 150."
+  },
   "eeriespell": {
     "desc": "Il Pokémon riduce di 3 i PP dell'ultima mossa usata\ndal bersaglio."
   },
@@ -1340,6 +1361,9 @@
   "luminacrash": {
     "desc": "Il Pokémon riduce di 2 gradi la Difesa Speciale del bersaglio."
   },
+  "orderup": {
+    "desc": "Il Pokémon aumenta di 1 grado l'Attacco, la Difesa o la Velocità\na seconda della forma del Tatsugiri che ha in bocca."
+  },
   "spicyextract": {
     "desc": "Il Pokémon riduce di 2 gradi la Difesa del bersaglio\nma ne aumenta l'Attacco di 2 gradi."
   },
@@ -1360,6 +1384,9 @@
   },
   "mortalspin": {
     "desc": "Il Pokémon si libera dagli stati Imprigionamento e\nSeme parassita, e rimuove gli stati Punte, Punte velenose,\nRete vischiosa e Rocce levitanti dal suo campo di lotta.\nCausa inoltre lo stato Avvelenamento al bersaglio."
+  },
+  "doodle": {
+    "desc": "Il Pokémon cambia la propria abilità e quella dell'alleato\nin quella del bersaglio."
   },
   "kowtowcleave": {
     "desc": "Questa mossa va sempre a segno."
@@ -1455,6 +1482,6 @@
     "desc": "Il Pokémon causa lo stato Cura disabilitata al bersaglio\nper 2 turni."
   },
   "upperhand": {
-    "desc": "Il Pokémon fa tentennare il bersaglio. Questa mossa fallisce\nse il bersaglio non ha scelto di usare un attacco ad alta priorità."
+    "desc": "Il Pokémon fa tentennare il bersaglio. Questa mossa va a segno\nsolo se nel turno in corso il bersaglio ha scelto di usare\nun attacco con priorità alta e non l'ha ancora sferrato."
   }
 }

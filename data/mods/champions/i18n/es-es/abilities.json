@@ -44,11 +44,14 @@
   "insomnia": {
     "desc": "Evita que el Pokémon pueda quedarse dormido o somnoliento."
   },
+  "colorchange": {
+    "desc": "Cambia el tipo del Pokémon al tipo del movimiento del que\nrecibe daño."
+  },
   "immunity": {
     "desc": "Evita que el Pokémon pueda ser envenenado o gravemente\nenvenenado."
   },
   "flashfire": {
-    "desc": "Hace al Pokémon inmune a los movimientos de tipo Fuego\ny le provoca el estado Absorbe Fuego si recibe uno."
+    "desc": "Hace al Pokémon inmune a los movimientos de tipo Fuego\ny le provoca el estado Fuego avivado si recibe uno."
   },
   "shielddust": {
     "desc": "Hace al Pokémon inmune a los efectos secundarios de\nlos ataques."
@@ -63,7 +66,7 @@
     "desc": "Reduce un nivel el Ataque del rival cuando el Pokémon entra\nen combate."
   },
   "shadowtag": {
-    "desc": "Impide que el rival sea cambiado por otro Pokémon."
+    "desc": "Impide que el rival sea cambiado por otro Pokémon.\nNo afecta a los Pokémon de tipo Fantasma."
   },
   "roughskin": {
     "desc": "Hace que el atacante pierda 1/8 de sus PS máximos\nsi el Pokémon es alcanzado por un movimiento de contacto."
@@ -109,6 +112,9 @@
   },
   "magmaarmor": {
     "desc": "Evita que el Pokémon pueda ser congelado."
+  },
+  "waterveil": {
+    "desc": "Evita que el Pokémon pueda ser quemado."
   },
   "soundproof": {
     "desc": "Hace al Pokémon inmune a los movimientos que usan sonido."
@@ -219,13 +225,13 @@
     "desc": "Aumenta un 25% la Evasión del Pokémon cuando nieva."
   },
   "gluttony": {
-    "desc": "Permite que el Pokémon consuma la baya que lleva cuando\nsus PS máximos se ven reducidos a la mitad o menos en vez\nde esperar a que le queden 1/4 o menos."
+    "desc": "Hace que el Pokémon consuma la baya que lleva cuando\nsus PS máximos se ven reducidos a la mitad o menos en vez\nde esperar a que le queden 1/4 o menos."
   },
   "angerpoint": {
     "desc": "Aumenta hasta el sexto nivel el Ataque del Pokémon si recibe\nun golpe crítico."
   },
   "unburden": {
-    "desc": "Duplica la Velocidad del Pokémon si consume o pierde\nel objeto que lleva."
+    "desc": "Duplica la Velocidad del Pokémon si consume o pierde\nel objeto que lleva. La Velocidad duplicada vuelve a su valor\noriginal cuando se retira del combate."
   },
   "heatproof": {
     "desc": "Reduce a la mitad el daño que el Pokémon recibe de\nmovimientos de tipo Fuego y por quemaduras."
@@ -235,6 +241,9 @@
   },
   "dryskin": {
     "desc": "Hace al Pokémon inmune a los movimientos de tipo Agua\ny restaura 1/4 de sus PS máximos si recibe uno, pero aumenta\nun 25% el daño que recibe de movimientos de tipo Fuego.\nRestaura 1/8 de sus PS máximos al final de cada turno cuando\nllueve, pero resta 1/8 de sus PS máximos al final de cada turno\ncuando hace sol."
+  },
+  "download": {
+    "desc": "Compara los valores de la Defensa y la Defensa Especial\ndel rival. Si el valor de la Defensa es más alto, aumenta\nun nivel el Ataque Especial del Pokémon. Si es más alto\nel de la Defensa Especial, aumenta un nivel su Ataque."
   },
   "ironfist": {
     "desc": "Aumenta un 20% la potencia de los movimientos con los puños\ndel Pokémon."
@@ -299,8 +308,14 @@
   "filter": {
     "desc": "Reduce un 25% el daño que el Pokémon recibe de movimientos\nsupereficaces."
   },
+  "slowstart": {
+    "desc": "Reduce a la mitad el Ataque y la Velocidad del Pokémon\ndurante cinco turnos cuando entra en combate."
+  },
   "scrappy": {
     "desc": "Permite alcanzar a Pokémon de tipo Fantasma con movimientos\nde tipo Normal o Lucha. Además, evita que el Pokémon se\nsienta intimidado."
+  },
+  "stormdrain": {
+    "desc": "Atrae hacia el Pokémon los movimientos de tipo Agua y lo hace\ninmune a ellos. Además, aumenta un nivel su Ataque Especial si\nrecibe uno."
   },
   "icebody": {
     "desc": "Restaura 1/16 de los PS máximos del Pokémon al final de cada\nturno cuando nieva."
@@ -315,7 +330,7 @@
     "desc": "Permite identificar el objeto que lleva el rival cuando el\nPokémon entra en combate."
   },
   "reckless": {
-    "desc": "Aumenta un 20% la potencia de los movimientos del Pokémon\nque también hieren al usuario."
+    "desc": "Aumenta un 20% la potencia de los movimientos del Pokémon\nque hieren al usuario, ya sea al usarlos o al fallar."
   },
   "pickpocket": {
     "desc": "Si el Pokémon no lleva un objeto, roba el del Pokémon que\nlo ataque con un movimiento de contacto."
@@ -352,6 +367,9 @@
   },
   "multiscale": {
     "desc": "Reduce a la mitad el daño que recibe el Pokémon cuando sus\nPS están al máximo."
+  },
+  "toxicboost": {
+    "desc": "Duplica la potencia de los ataques físicos del Pokémon\ncuando está envenenado o gravemente envenenado."
   },
   "harvest": {
     "desc": "Tras consumir una baya, el Pokémon tiene una probabilidad\ndel 50% de recolectar otra igual al final de cada turno.\nLa probabilidad es del 100% cuando hace sol."
@@ -485,6 +503,9 @@
   "emergencyexit": {
     "desc": "Hace que el Pokémon se retire del combate cuando sus PS\nmáximos se ven reducidos a la mitad o menos."
   },
+  "watercompaction": {
+    "desc": "Aumenta dos niveles la Defensa del Pokémon si recibe daño\nde un movimiento de tipo Agua."
+  },
   "merciless": {
     "desc": "Hace que el Pokémon siempre aseste un golpe crítico al atacar\nsi el objetivo está envenenado o gravemente envenenado."
   },
@@ -512,6 +533,9 @@
   "disguise": {
     "desc": "Si el Pokémon recibe un ataque cuando está en su Forma\nEncubierta, pierde 1/8 de sus PS máximos en vez de recibir\ndaño y cambia a su Forma Descubierta."
   },
+  "battlebond": {
+    "desc": "Aumenta un nivel el Ataque, el Ataque Especial y la Velocidad\ndel Pokémon cuando debilita a un objetivo con un ataque.\nSolo tiene efecto una vez por combate."
+  },
   "corrosion": {
     "desc": "Permite envenenar o envenenar gravemente incluso a Pokémon\nde tipo Acero o Veneno."
   },
@@ -528,7 +552,7 @@
     "desc": "Reduce un nivel la Velocidad del atacante si el Pokémon\nes alcanzado por un movimiento de contacto."
   },
   "receiver": {
-    "desc": "Hace que el Pokémon adquiera la habilidad de un aliado\ndebilitado."
+    "desc": "Sustituye la habilidad del Pokémon por la de un aliado\npresente en combate cuando este se debilita."
   },
   "electricsurge": {
     "desc": "Crea un campo eléctrico en el terreno de combate durante\ncinco turnos cuando el Pokémon entra en combate."
@@ -546,7 +570,7 @@
     "desc": "Devuelve los efectos de reducción de características dirigidos\nal Pokémon sin que se vea afectado por ellos."
   },
   "stalwart": {
-    "desc": "Ignora los efectos de las habilidades o los movimientos que\npermiten a un Pokémon centrar la atención sobre sí."
+    "desc": "Ignora los efectos de las habilidades o los movimientos que\npermiten a un Pokémon centrar la atención sobre sí. Cuando\nel Pokémon usa un movimiento, ignora el sustituto del objetivo."
   },
   "punkrock": {
     "desc": "Aumenta un 30% la potencia de los movimientos que usan\nsonido del Pokémon y reduce a la mitad el daño que recibe\nde dichos movimientos."
@@ -581,6 +605,12 @@
   "curiousmedicine": {
     "desc": "Elimina los cambios en las características de los aliados cuando\nel Pokémon entra en combate."
   },
+  "transistor": {
+    "desc": "Aumenta un 30% la potencia de los movimientos de tipo\nEléctrico del Pokémon."
+  },
+  "dragonsmaw": {
+    "desc": "Aumenta un 50% la potencia de los movimientos de tipo\nDragón del Pokémon."
+  },
   "seedsower": {
     "desc": "Crea un campo de hierba en el terreno de combate durante\ncinco turnos cuando el Pokémon recibe daño de un movimiento."
   },
@@ -595,6 +625,9 @@
   },
   "zerotohero": {
     "desc": "El Pokémon adopta su Forma Heroica cuando se retira del\ncombate."
+  },
+  "commander": {
+    "desc": "Cuando el Pokémon entra en combate y coincide con un\nDondozo aliado, se cuela en el interior de su boca.\nAumenta dos niveles el Ataque, la Defensa, el Ataque Especial,\nla Defensa Especial y la Velocidad del Dondozo."
   },
   "electromorphosis": {
     "desc": "El Pokémon adquiere el estado Cargado de electricidad\nsi recibe daño de un movimiento."
@@ -613,6 +646,9 @@
   },
   "supremeoverlord": {
     "desc": "Cuando el Pokémon entra en combate, aumenta un 10%\nla potencia de sus movimientos por cada miembro del equipo\nque se haya debilitado, hasta un máximo del 50%."
+  },
+  "costar": {
+    "desc": "El Pokémon copia los cambios en las características de\nun aliado cuando entra en combate."
   },
   "toxicdebris": {
     "desc": "Provoca el estado Púas tóxicas en el lado rival cuando\nel Pokémon recibe daño de un ataque físico."
@@ -649,5 +685,8 @@
   },
   "auraguard": {
     "desc": "Reduce a la mitad el daño que el Pokémon recibe de\nmovimientos de contacto."
+  },
+  "specialorder": {
+    "desc": "Aumenta un nivel el Ataque Especial del Pokémon cuando entra\nen combate."
   }
 }

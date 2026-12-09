@@ -227,7 +227,22 @@ type SlugLocRecord = {
 }
 
 const BATTLE_STATE_SET: ReadonlySet<string> = new Set(battleStates)
+
+/** Champions ids of states that share a name with another state, mapped to a distinct enum name. */
+const BATTLE_STATE_NAME_OVERRIDES: Readonly<Record<string, BattleState>> = {
+  // Both are named "Commander": the Tatsugiri inside Dondozo's mouth, and the Dondozo holding it.
+  '122': 'commander',
+  '123': 'commander_host',
+}
 const IGNORED_POKEMON_PERSONAL_IDS = new Set(['0678003'])
+/**
+ * Champions records that differ from another only by ability, folded into that record: their
+ * abilities join its list and their learnset (identical) is skipped.
+ */
+const MERGED_POKEMON_PERSONAL_IDS: Readonly<Record<string, string>> = {
+  // Battle Bond Greninja, which the dataset models as Greninja's `abilitySpecial`.
+  '0658001': '0658000',
+}
 const POKEMON_MAP_OVERRIDES: Readonly<Record<string, readonly string[]>> = {
   '0121001': ['starmie-mega'],
   '0678000': ['meowstic'],
@@ -241,6 +256,9 @@ const POKEMON_MAP_OVERRIDES: Readonly<Record<string, readonly string[]>> = {
   '0902001': ['basculegion-f'],
   '0925000': ['maushold-three'],
   '0925001': ['maushold'],
+  '0978003': ['tatsugiri-mega'],
+  '0978004': ['tatsugiri-droopy-mega'],
+  '0978005': ['tatsugiri-stretchy-mega'],
 } as const satisfies Readonly<Record<string, readonly string[]>>
 const LOCALIZED_SLUG_OPTIONS = {
   lowercase: true,
@@ -744,7 +762,7 @@ export function buildBattleStates(
     readTextDataset(datasetRoot, lang, 'btl_state_syn'),
     `${lang} battle states`,
   ).map((record) => {
-    const state = toEnumName(record.name)
+    const state = BATTLE_STATE_NAME_OVERRIDES[record.id] ?? toEnumName(record.name)
 
     if (!isBattleStateName(state)) {
       throw new Error(`Unknown battle state enum ${state} for "${record.name}"`)
@@ -752,7 +770,7 @@ export function buildBattleStates(
 
     return battleStateSchema.parse({
       id: record.id,
-      slug: slugify(record.name),
+      slug: BATTLE_STATE_NAME_OVERRIDES[record.id] ? slugify(state) : slugify(record.name),
       name: record.name,
       description: record.description,
       state,
@@ -845,9 +863,27 @@ function buildPokemonMapIndex(
   const localByDex = groupLocalPokemonByDex(localPokemon)
   const usedLocalIds = new Set<string>()
   const rows: PokemonMapIndexRecord[] = []
+  const personalRecords = readPokemonPersonalRecords(datasetRoot).sort(compareNumericIds)
+  const mergedAbilities = new Map<string, string[]>()
 
-  for (const personalRecord of readPokemonPersonalRecords(datasetRoot).sort(compareNumericIds)) {
-    if (IGNORED_POKEMON_PERSONAL_IDS.has(personalRecord.id)) {
+  for (const [sourceId, targetId] of Object.entries(MERGED_POKEMON_PERSONAL_IDS)) {
+    const source = personalRecords.find((record) => record.id === sourceId)
+
+    if (source === undefined) {
+      throw new Error(`Unknown merged Champions Pokemon ${sourceId}`)
+    }
+
+    mergedAbilities.set(targetId, [
+      ...(mergedAbilities.get(targetId) ?? []),
+      ...pokemonAbilitiesFromToku(source, tokuToLocalAbilityId),
+    ])
+  }
+
+  for (const personalRecord of personalRecords) {
+    if (
+      IGNORED_POKEMON_PERSONAL_IDS.has(personalRecord.id) ||
+      personalRecord.id in MERGED_POKEMON_PERSONAL_IDS
+    ) {
       continue
     }
 
@@ -857,7 +893,12 @@ function buildPokemonMapIndex(
       throw new Error(`Unable to map Champions Pokemon ${personalRecord.id}`)
     }
 
-    const abilities = pokemonAbilitiesFromToku(personalRecord, tokuToLocalAbilityId)
+    const abilities = [
+      ...new Set([
+        ...pokemonAbilitiesFromToku(personalRecord, tokuToLocalAbilityId),
+        ...(mergedAbilities.get(personalRecord.id) ?? []),
+      ]),
+    ]
 
     for (const localId of localIds) {
       const localPokemon = localById.get(localId)
@@ -1278,6 +1319,7 @@ function buildPokemonMoves(
     if (localPokemonIds === undefined) {
       if (
         IGNORED_POKEMON_PERSONAL_IDS.has(learnRecord.id) ||
+        learnRecord.id in MERGED_POKEMON_PERSONAL_IDS ||
         mappedChampionsPokemonIds.has(learnRecord.id)
       ) {
         continue

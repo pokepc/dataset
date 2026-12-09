@@ -92,6 +92,9 @@
   "mentalherb": {
     "desc": "Soigne la provocation, l'impossibilité de répétition\ndes capacités, le blocage de capacités, le blocage\nde soins, ainsi que les états « Attraction » et « Encore ».\nDisparaît pour le reste du combat après une utilisation."
   },
+  "choiceband": {
+    "desc": "Multiplie par 1,5 l'Attaque du Pokémon, mais après\navoir utilisé une capacité, il ne peut plus utiliser que\ncelle-ci jusqu'à ce qu'il quitte le terrain."
+  },
   "kingsrock": {
     "desc": "Donne au Pokémon 10 % de chances d'apeurer\nles adversaires après leur avoir infligé des dégâts\nà l'aide d'une capacité."
   },
@@ -182,11 +185,17 @@
   "lifeorb": {
     "desc": "Multiplie par 1,3 la puissance des capacités du Pokémon,\nmais lui fait aussi perdre 1/10 de ses PV max à chaque\nfois qu'il utilise une attaque avec succès."
   },
+  "toxicorb": {
+    "desc": "Empoisonne gravement le Pokémon à la fin du tour."
+  },
+  "flameorb": {
+    "desc": "Brûle le Pokémon à la fin du tour."
+  },
   "focussash": {
     "desc": "Permet au Pokémon de résister avec 1 PV s'il subit\ndes dégâts d'une capacité qui devrait le mettre K.O.\nen un coup, quand ses PV sont au maximum.\nDisparaît pour le reste du combat après une utilisation."
   },
   "zoomlens": {
-    "desc": "Multiplie par 1,2 la Précision des capacités du Pokémon\ns'il agit après son adversaire."
+    "desc": "Multiplie par 1,2 la Précision des capacités du Pokémon\ns'il agit après sa cible."
   },
   "metronome": {
     "desc": "Augmente la puissance d'une capacité utilisée plusieurs\nfois d'affilée. La puissance est multipliée par 1,2\nà la deuxième utilisation, par 1,4 à la troisième\nutilisation et ainsi de suite jusqu'à ce qu'elle soit\nmultipliée par 2. Si le Pokémon utilise une autre\ncapacité, la puissance revient à la normale."
@@ -215,6 +224,9 @@
   "bigroot": {
     "desc": "Multiplie par 1,3 la quantité de PV que le Pokémon\nrécupère lorsqu'il utilise une capacité absorbant des PV.\nCet effet s'applique aussi aux capacités telles que\nRacines ou Vole-Force."
   },
+  "choicespecs": {
+    "desc": "Multiplie par 1,5 l'Attaque Spéciale du Pokémon,\nmais après avoir utilisé une capacité, il ne peut plus\nutiliser que celle-ci jusqu'à ce qu'il quitte le terrain."
+  },
   "rockyhelmet": {
     "desc": "Inflige à l'adversaire des dégâts équivalents à 1/6\nde ses PV max quand le Pokémon subit une capacité\nà contact."
   },
@@ -232,6 +244,12 @@
   },
   "normalgem": {
     "desc": "Multiplie par 1,3 la puissance d'une capacité de type\nNormal du Pokémon.\nDisparaît pour le reste du combat après une utilisation."
+  },
+  "weaknesspolicy": {
+    "desc": "Augmente l'Attaque et l'Attaque Spéciale du Pokémon\nde 2 crans lorsqu'il subit une capacité super efficace.\nDisparaît pour le reste du combat après une utilisation."
+  },
+  "assaultvest": {
+    "desc": "Multiplie la Défense Spéciale du Pokémon par 1,5,\nmais l'empêche d'utiliser des capacités de statut."
   },
   "gengarite": {
     "desc": "Objet à tenir permettant à Ectoplasma de méga-évoluer."
@@ -311,6 +329,12 @@
   "garchompite": {
     "desc": "Objet à tenir permettant à Carchacrok de méga-évoluer\nen Méga-Carchacrok."
   },
+  "latiasite": {
+    "desc": "Objet à tenir permettant à Latias de méga-évoluer."
+  },
+  "latiosite": {
+    "desc": "Objet à tenir permettant à Latios de méga-évoluer."
+  },
   "roseliberry": {
     "desc": "Réduit de moitié les dégâts d'une capacité de\ntype Fée super efficace subis par le Pokémon.\nDisparaît pour le reste du combat après une utilisation."
   },
@@ -362,6 +386,9 @@
   "beedrillite": {
     "desc": "Objet à tenir permettant à Dardargnan de méga-évoluer."
   },
+  "adrenalineorb": {
+    "desc": "Augmente la Vitesse du Pokémon de 1 cran\nlorsqu'il est intimidé.\nDisparaît pour le reste du combat après une utilisation."
+  },
   "terrainextender": {
     "desc": "Prolonge de 3 tours la durée des champs créés\npar une capacité ou un talent du Pokémon\n(durée totale : 8 tours)."
   },
@@ -376,6 +403,9 @@
   },
   "grassyseed": {
     "desc": "Augmente la Défense du Pokémon de 1 cran\nlorsqu'un champ herbu est actif.\nDisparaît pour le reste du combat après une utilisation."
+  },
+  "mirrorherb": {
+    "desc": "Quand les stats de l'adversaire augmentent, les stats\ndu Pokémon augmentent du même nombre de crans.\nDisparaît pour le reste du combat après une utilisation."
   },
   "fairyfeather": {
     "desc": "Multiplie par 1,2 la puissance des capacités de type Fée\ndu Pokémon."
@@ -455,6 +485,9 @@
   "falinksite": {
     "desc": "Objet à tenir permettant à Hexadron de méga-évoluer."
   },
+  "heatranite": {
+    "desc": "Objet à tenir permettant à Heatran de méga-évoluer."
+  },
   "raichunitex": {
     "desc": "Objet à tenir permettant à Raichu de\nméga-évoluer en Méga-Raichu X.\nCet objet n'a pas d'effet sur Raichu d'Alola."
   },
@@ -493,6 +526,9 @@
   },
   "baxcalibrite": {
     "desc": "Objet à tenir permettant à Glaivodo de méga-évoluer."
+  },
+  "tatsugirinite": {
+    "desc": "Objet à tenir permettant à Nigirigon de méga-évoluer."
   },
   "glimmoranite": {
     "desc": "Objet à tenir permettant à Floréclat de méga-évoluer."

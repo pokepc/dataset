@@ -148,9 +148,10 @@ describe('merged Champions', () => {
     expect(english?.pokemon?.['venusaur-mega']?.formName).toBe('Mega Venusaur')
   })
 
-  it('applies overrides and removals', () => {
+  it('applies overrides', () => {
+    // Champions lists Battle Bond Greninja separately; the parser folds it into Greninja.
     const greninja = merged.records.pokemon?.find((pokemon) => pokemon.id === 'greninja')
-    expect(greninja).not.toHaveProperty('abilitySpecial')
+    expect(greninja?.abilitySpecial).toBe('battlebond')
     const pound = merged.records.moves?.find((move) => move.id === 'pound')
     expect(pound?.pp).toBe(20)
   })

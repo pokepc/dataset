@@ -533,6 +533,9 @@ export const battleStates = [
   'octolocked',
   'wide_open',
   'jaw_locked',
+  'fire_boost',
+  'commander',
+  'commander_host',
 ] as const
 export type BattleState = (typeof battleStates)[number]
 

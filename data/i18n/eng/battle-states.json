@@ -65,7 +65,7 @@
   },
   "unable-to-repeat": {
     "name": "Unable to Repeat",
-    "desc": "The Pokémon cannot use the same move twice\nin a row."
+    "desc": "The Pokémon cannot have the same move chosen\nfor it twice in a row."
   },
   "tailwind": {
     "name": "Tailwind",
@@ -169,7 +169,7 @@
   },
   "bound": {
     "name": "Bound",
-    "desc": "For 4–5 turns, the Pokémon takes damage equal\nto 1/8 of its max HP at the end of every turn. It\ncannot be switched out of battle."
+    "desc": "For 4–5 turns, the Pokémon takes damage equal\nto 1/8 of its max HP at the end of every turn. It\nalso cannot be switched out of battle (unless it is\na Ghost-type Pokémon)."
   },
   "rampaging": {
     "name": "Rampaging",
@@ -274,5 +274,17 @@
   "micle-berry": {
     "name": "Micle Berry",
     "desc": "Boosts the accuracy of the Pokémon's next move\nby 20%."
+  },
+  "fire-boost": {
+    "name": "Fire Boost",
+    "desc": "Boosts the power of the Pokémon's Fire-type\nmoves by 50%."
+  },
+  "commander": {
+    "name": "Commander",
+    "desc": "The Pokémon is inside a Dondozo's mouth and\ncannot be hit by moves or take any actions."
+  },
+  "commander-host": {
+    "name": "Commander",
+    "desc": "The Pokémon has a Tatsugiri inside its mouth and\ncannot be switched out of battle."
   }
 }

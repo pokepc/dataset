@@ -194,9 +194,6 @@
   "transform": {
     "desc": "Der Anwender verwandelt sich in eine Kopie des Ziels.\nDabei übernimmt er auch dessen Statuswerte, mit Ausnahme\nder KP."
   },
-  "spore": {
-    "desc": "Das Ziel wird in Schlaf versetzt.\nDiese Attacke hat keine Wirkung auf Pokémon vom\nTyp Pflanze."
-  },
   "acidarmor": {
     "desc": "Die Verteidigung des Anwenders wird um 2 Stufen erhöht."
   },
@@ -210,7 +207,10 @@
     "desc": "Der Anwender wird für 2 Runden in Schlaf versetzt.\nDafür werden seine KP vollständig aufgefüllt und alle\nseine Statusprobleme geheilt.\nBei vollen KP schlägt die Attacke fehl."
   },
   "rockslide": {
-    "desc": "Ziele schrecken mit 30%iger Wahrscheinlichkeit zurück."
+    "desc": "Ziele schrecken mit 20%iger Wahrscheinlichkeit zurück."
+  },
+  "conversion": {
+    "desc": "Der Typ des Anwenders wird durch den Typ der Attacke ersetzt,\ndie sich an erster Stelle in seiner Attackenauswahl befindet."
   },
   "triattack": {
     "desc": "Das Ziel wird mit 20%iger Wahrscheinlichkeit paralysiert,\neingefroren oder erleidet Verbrennungen."
@@ -235,6 +235,9 @@
   },
   "flail": {
     "desc": "Je geringer die verbleibenden KP des Anwenders,\ndesto höher die Stärke dieser Attacke.\nDie Stärke kann zwischen 20 und 200 liegen."
+  },
+  "conversion2": {
+    "desc": "Der Typ des Anwenders wird durch einen Typ ersetzt,\ngegen den die vom Ziel zuletzt eingesetzte Attacke\nnicht sehr effektiv oder wirkungslos ist."
   },
   "cottonspore": {
     "desc": "Die Initiative der Ziele wird um 2 Stufen gesenkt.\nDiese Attacke hat keine Wirkung auf Pokémon vom\nTyp Pflanze."
@@ -481,6 +484,12 @@
   },
   "dive": {
     "desc": "Der Anwender wird in der Runde des Einsatzes in den Zustand\nAbgetaucht versetzt und greift in der nächsten Runde an."
+  },
+  "lusterpurge": {
+    "desc": "Die Spezial-Verteidigung des Ziels wird mit 50%iger\nWahrscheinlichkeit um 1 Stufe gesenkt."
+  },
+  "mistball": {
+    "desc": "Der Spezial-Angriff des Ziels wird mit 50%iger\nWahrscheinlichkeit um 1 Stufe gesenkt."
   },
   "featherdance": {
     "desc": "Der Angriff des Ziels wird um 2 Stufen gesenkt."
@@ -808,6 +817,12 @@
   },
   "doublehit": {
     "desc": "Der Anwender greift 2-mal in Serie an."
+  },
+  "crushgrip": {
+    "desc": "Je höher die verbleibenden KP des Ziels, desto höher die\nStärke dieser Attacke.\nDie Stärke kann zwischen 1 und 120 liegen."
+  },
+  "magmastorm": {
+    "desc": "Das Ziel wird in den Zustand Umschlingung versetzt."
   },
   "wideguard": {
     "desc": "In der Runde des Einsatzes werden Anwender und Mitstreiter vor\nAttacken geschützt, die alle Pokémon auf der Mitstreiterseite\ntreffen würden."
@@ -1286,6 +1301,12 @@
   "scorchingsands": {
     "desc": "Das Ziel erleidet mit 30%iger Wahrscheinlichkeit\nVerbrennungen.\nBei Einsatz werden der Anwender und das Ziel aufgetaut."
   },
+  "thundercage": {
+    "desc": "Das Ziel wird in den Zustand Umschlingung versetzt."
+  },
+  "dragonenergy": {
+    "desc": "Je geringer die verbleibenden KP des Anwenders,\ndesto niedriger die Stärke dieser Attacke.\nDie Stärke kann zwischen 1 und 150 liegen."
+  },
   "eeriespell": {
     "desc": "Die AP der zuletzt eingesetzten Attacke des Ziels werden\num 3 gesenkt."
   },
@@ -1340,6 +1361,9 @@
   "luminacrash": {
     "desc": "Die Spezial-Verteidigung des Ziels wird um 2 Stufen gesenkt."
   },
+  "orderup": {
+    "desc": "Der Angriff, die Verteidigung oder die Initiative des Anwenders\nwird um 1 Stufe erhöht.\nWelcher der Statuswerte erhöht wird, hängt von der Form des\nNigiragi ab, das der Anwender im Maul trägt."
+  },
   "spicyextract": {
     "desc": "Die Verteidigung des Ziels wird um 2 Stufen gesenkt und sein\nAngriff um 2 Stufen erhöht."
   },
@@ -1360,6 +1384,9 @@
   },
   "mortalspin": {
     "desc": "Der Anwender wird von den Zuständen Umschlingung und\nEgelsamen, und die Mitstreiterseite von Stachler, Giftspitzen,\nKlebenetz und Tarnsteine befreit. Das Ziel wird vergiftet."
+  },
+  "doodle": {
+    "desc": "Die Fähigkeit des Anwenders und seines Mitstreiters wird\nmit der des Ziels ersetzt."
   },
   "kowtowcleave": {
     "desc": "Diese Attacke trifft garantiert."
@@ -1455,6 +1482,6 @@
     "desc": "Das Ziel wird 2 Runden lang in den Zustand Heilblockade\nversetzt."
   },
   "upperhand": {
-    "desc": "Das Ziel schreckt zurück.\nSetzt das Ziel keinen Prioritätsangriff ein, schlägt die\nAttacke fehl."
+    "desc": "Das Ziel schreckt zurück.\nDiese Attacke gelingt nur, wenn das Ziel in der Runde des\nEinsatzes einen Prioritätsangriff ausgewählt, diesen aber noch\nnicht ausgeführt hat."
   }
 }

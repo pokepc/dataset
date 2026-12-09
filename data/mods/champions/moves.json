@@ -393,7 +393,8 @@
   },
   {
     "id": "screech",
-    "pp": 20
+    "pp": 20,
+    "accuracy": 100
   },
   {
     "id": "doubleteam",
@@ -578,11 +579,6 @@
     "usable": false
   },
   {
-    "id": "spore",
-    "pp": 16,
-    "usable": false
-  },
-  {
     "id": "flash",
     "usable": false
   },
@@ -621,7 +617,8 @@
   },
   {
     "id": "rockslide",
-    "pp": 12
+    "pp": 12,
+    "accuracy": 95
   },
   {
     "id": "hyperfang",
@@ -635,8 +632,7 @@
   },
   {
     "id": "conversion",
-    "pp": 20,
-    "usable": false
+    "pp": 20
   },
   {
     "id": "triattack",
@@ -701,8 +697,7 @@
   },
   {
     "id": "conversion2",
-    "pp": 20,
-    "usable": false
+    "pp": 20
   },
   {
     "id": "aeroblast",
@@ -840,7 +835,8 @@
   },
   {
     "id": "steelwing",
-    "pp": 20
+    "pp": 20,
+    "accuracy": 100
   },
   {
     "id": "meanlook",
@@ -1141,13 +1137,11 @@
   },
   {
     "id": "lusterpurge",
-    "pp": 8,
-    "usable": false
+    "pp": 8
   },
   {
     "id": "mistball",
-    "pp": 8,
-    "usable": false
+    "pp": 8
   },
   {
     "id": "featherdance",
@@ -1237,7 +1231,8 @@
   },
   {
     "id": "metalsound",
-    "pp": 20
+    "pp": 20,
+    "accuracy": 100
   },
   {
     "id": "grasswhistle",
@@ -1739,12 +1734,11 @@
   {
     "id": "crushgrip",
     "pp": 8,
-    "usable": false
+    "power": 120
   },
   {
     "id": "magmastorm",
-    "pp": 8,
-    "usable": false
+    "pp": 8
   },
   {
     "id": "darkvoid",
@@ -1965,7 +1959,8 @@
   },
   {
     "id": "frostbreath",
-    "pp": 12
+    "pp": 12,
+    "accuracy": 100
   },
   {
     "id": "dragontail",
@@ -2810,13 +2805,11 @@
   },
   {
     "id": "thundercage",
-    "pp": 16,
-    "usable": false
+    "pp": 16
   },
   {
     "id": "dragonenergy",
-    "pp": 8,
-    "usable": false
+    "pp": 8
   },
   {
     "id": "freezingglare",
@@ -2982,8 +2975,7 @@
   },
   {
     "id": "orderup",
-    "pp": 12,
-    "usable": false
+    "pp": 12
   },
   {
     "id": "jetpunch",
@@ -3026,8 +3018,7 @@
   },
   {
     "id": "doodle",
-    "pp": 12,
-    "usable": false
+    "pp": 12
   },
   {
     "id": "filletaway",
@@ -3214,7 +3205,8 @@
   },
   {
     "id": "hardpress",
-    "pp": 12
+    "pp": 12,
+    "power": 100
   },
   {
     "id": "dragoncheer",

@@ -65,7 +65,7 @@
   },
   "unable-to-repeat": {
     "name": "Ripetizione bloccata",
-    "desc": "Fa sì che il Pokémon non possa usare la stessa\nmossa più volte di seguito."
+    "desc": "Impedisce al Pokémon di usare la stessa mossa\npiù volte di seguito."
   },
   "tailwind": {
     "name": "Vento in coda",
@@ -169,7 +169,7 @@
   },
   "bound": {
     "name": "Imprigionamento",
-    "desc": "Alla fine di ogni turno per 4 o 5 turni, infligge\ndanni al Pokémon pari a 1/8 dei suoi PS massimi\ne impedisce inoltre la sostituzione."
+    "desc": "Alla fine di ogni turno per 4 o 5 turni, infligge\ndanni al Pokémon pari a 1/8 dei suoi PS massimi\ne impedisce inoltre la sostituzione.\nNon ha effetto sui Pokémon di tipo Spettro."
   },
   "rampaging": {
     "name": "Collera",
@@ -274,5 +274,17 @@
   "micle-berry": {
     "name": "Baccaracolo",
     "desc": "Aumenta del 20% la precisione della prossima\nmossa usata."
+  },
+  "fire-boost": {
+    "name": "Carica infuocata",
+    "desc": "Aumenta del 50% la potenza delle mosse\ndi tipo Fuoco."
+  },
+  "commander": {
+    "name": "Torre di comando",
+    "desc": "Fa sì che il Pokémon entri nella bocca\ndi Dondozo e non venga colpito dalle\nmosse, ma non possa nemmeno agire."
+  },
+  "commander-host": {
+    "name": "Torre di comando",
+    "desc": "Fa sì che il Pokémon accolga un Tatsugiri\ndentro la sua bocca. Impedisce la sostituzione."
   }
 }

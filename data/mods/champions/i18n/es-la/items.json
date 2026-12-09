@@ -92,6 +92,9 @@
   "mentalherb": {
     "desc": "Elimina los estados Enamorado, Provocación, Repetición\nanulada, Movimiento anulado, Curación anulada y\nOtra Vez que afectan al portador. Se puede usar una vez\npor combate."
   },
+  "choiceband": {
+    "desc": "Aumenta un 50% el Ataque del portador, pero, una vez\nque haya utilizado un movimiento, solo podrá usar\nel mismo hasta que sea cambiado por otro Pokémon."
+  },
   "kingsrock": {
     "desc": "Hace que el portador tenga una probabilidad del\n10% de atemorizar al objetivo al causarle daño con\nun movimiento."
   },
@@ -182,6 +185,12 @@
   "lifeorb": {
     "desc": "Aumenta un 30% la potencia de los movimientos del\nportador, pero hace que pierda un 10% de sus PS\nmáximos cada vez que un ataque alcanza a su objetivo."
   },
+  "toxicorb": {
+    "desc": "Envenena gravemente al portador al final del turno."
+  },
+  "flameorb": {
+    "desc": "Quema al portador al final del turno."
+  },
   "focussash": {
     "desc": "Si el portador tiene los PS al máximo, aguanta con\n1 PS un movimiento que lo debilitaría de un golpe.\nSe puede usar una vez por combate."
   },
@@ -210,10 +219,13 @@
     "desc": "Aumenta un 50% la Velocidad del portador, pero,\nuna vez que haya utilizado un movimiento, solo\npodrá usar el mismo hasta que sea cambiado por\notro Pokémon."
   },
   "shedshell": {
-    "desc": "Permite que el Pokémon portador pueda ser cambiado\npor otro aunque haya efectos que lo impidan."
+    "desc": "Permite que el portador pueda ser cambiado por otro\nPokémon aunque haya efectos que lo impidan."
   },
   "bigroot": {
     "desc": "Hace que el portador recupere un 30% más de\nPS al usar movimientos que drenan PS, tales como\nAbsorbefuerza o Arraigo."
+  },
+  "choicespecs": {
+    "desc": "Aumentan un 50% el Ataque Especial del portador,\npero, una vez que haya utilizado un movimiento, solo\npodrá usar ese mismo hasta que sea cambiado por\notro Pokémon."
   },
   "rockyhelmet": {
     "desc": "Hace que el atacante pierda un 16.7% de sus PS\nmáximos si el portador es alcanzado por un\nmovimiento de contacto."
@@ -232,6 +244,13 @@
   },
   "normalgem": {
     "desc": "Aumenta un 30% la potencia de un movimiento\nde tipo Normal del portador. Se puede usar una vez\npor combate."
+  },
+  "weaknesspolicy": {
+    "name": "Seguro de Debilidad",
+    "desc": "Aumenta dos niveles el Ataque y el Ataque Especial del\nportador si recibe un ataque supereficaz. Se puede usar\nuna vez por combate."
+  },
+  "assaultvest": {
+    "desc": "Aumenta un 50% la Defensa Especial del portador,\npero le impide usar movimientos de estado."
   },
   "gengarite": {
     "desc": "Si la lleva Gengar, le permite megaevolucionar."
@@ -311,6 +330,12 @@
   "garchompite": {
     "desc": "Si la lleva Garchomp, le permite megaevolucionar."
   },
+  "latiasite": {
+    "desc": "Si la lleva Latias, le permite megaevolucionar."
+  },
+  "latiosite": {
+    "desc": "Si la lleva Latios, le permite megaevolucionar."
+  },
   "roseliberry": {
     "desc": "Reduce un 50% el daño de un ataque supereficaz\nde tipo Hada que reciba el portador. Se puede usar\nuna vez por combate."
   },
@@ -362,6 +387,9 @@
   "beedrillite": {
     "desc": "Si la lleva Beedrill, le permite megaevolucionar."
   },
+  "adrenalineorb": {
+    "desc": "Aumenta un nivel la Velocidad del portador si se siente\nintimidado. Se puede usar una vez por combate."
+  },
   "terrainextender": {
     "desc": "Prolonga tres turnos la duración de los campos creados\nen el terreno de combate con los movimientos o la\nhabilidad del portador, haciendo que duren ocho turnos\nen total."
   },
@@ -376,6 +404,9 @@
   },
   "grassyseed": {
     "desc": "Aumenta un nivel la Defensa del portador cuando hay\nun campo de césped activo en el terreno de combate.\nSe puede usar una vez por combate."
+  },
+  "mirrorherb": {
+    "desc": "Si el rival aumenta sus características, el portador\naumenta las suyas de igual manera. Se puede usar\nuna vez por combate."
   },
   "fairyfeather": {
     "desc": "Aumenta un 20% la potencia de los movimientos de tipo\nHada del portador."
@@ -455,6 +486,9 @@
   "falinksite": {
     "desc": "Si la lleva Falinks, le permite megaevolucionar."
   },
+  "heatranite": {
+    "desc": "Si la lleva Heatran, le permite megaevolucionar."
+  },
   "raichunitex": {
     "desc": "Si la lleva Raichu, le permite megaevolucionar a\nMega-Raichu X. No tiene efecto en el Raichu de Alola."
   },
@@ -493,6 +527,9 @@
   },
   "baxcalibrite": {
     "desc": "Si la lleva Baxcalibur, le permite megaevolucionar."
+  },
+  "tatsugirinite": {
+    "desc": "Si la lleva Tatsugiri, le permite megaevolucionar."
   },
   "glimmoranite": {
     "desc": "Si la lleva Glimmora, le permite megaevolucionar."

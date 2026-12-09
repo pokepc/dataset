@@ -44,11 +44,14 @@
   "insomnia": {
     "desc": "Das Pokémon kann nicht in Schlaf versetzt oder schläfrig\ngemacht werden."
   },
+  "colorchange": {
+    "desc": "Erleidet das Pokémon Schaden durch eine Attacke,\nnimmt es deren Typ an."
+  },
   "immunity": {
     "desc": "Das Pokémon kann nicht vergiftet oder schwer vergiftet werden."
   },
   "flashfire": {
-    "desc": "Feuer-Attacken haben keine Wirkung auf das Pokémon.\nStattdessen versetzen sie es in den Zustand Feuerfänger."
+    "desc": "Feuer-Attacken haben keine Wirkung auf das Pokémon.\nStattdessen versetzen sie es in den Zustand Feuer-Boost."
   },
   "shielddust": {
     "desc": "Zusatzeffekte von Angriffen haben keine Wirkung auf\ndas Pokémon."
@@ -63,7 +66,7 @@
     "desc": "Das Pokémon senkt bei Kampfantritt den Angriff von Gegnern\num 1 Stufe."
   },
   "shadowtag": {
-    "desc": "Das Pokémon hindert Gegner am Auswechseln."
+    "desc": "Das Pokémon hindert Gegner am Auswechseln.\nDiese Fähigkeit hat keine Wirkung auf Pokémon\nvom Typ Geist."
   },
   "roughskin": {
     "desc": "Wird das Pokémon von einer Kontaktattacke getroffen,\nfügt es dem Angreifer Schaden in Höhe von 1/8 von\ndessen maximalen KP zu."
@@ -109,6 +112,9 @@
   },
   "magmaarmor": {
     "desc": "Das Pokémon kann nicht eingefroren werden."
+  },
+  "waterveil": {
+    "desc": "Das Pokémon kann keine Verbrennungen erleiden."
   },
   "soundproof": {
     "desc": "Geräuschattacken haben keine Wirkung auf das Pokémon."
@@ -225,7 +231,7 @@
     "desc": "Erleidet das Pokémon einen Volltreffer, wird sein Angriff auf\ndie 6. Stufe erhöht."
   },
   "unburden": {
-    "desc": "Wird das von ihm getragene Item verwendet oder geht\nverloren, wird die Initiative des Pokémon verdoppelt."
+    "desc": "Wird das von ihm getragene Item verwendet oder geht\nverloren, wird die Initiative des Pokémon verdoppelt.\nWird das Pokémon ausgewechselt, wird die verdoppelte\nInitiative zurückgesetzt."
   },
   "heatproof": {
     "desc": "Der Schaden, den das Pokémon durch Feuer-Attacken und\nVerbrennungen erleidet, wird halbiert."
@@ -235,6 +241,9 @@
   },
   "dryskin": {
     "desc": "Wasser-Attacken haben keine Wirkung auf das Pokémon.\nStattdessen füllen sie seine KP um 1/4 des Maximalwerts auf.\nDer Schaden, den es durch Feuer-Attacken erleidet,\nwird jedoch um 25 % erhöht.\nBei Regen regeneriert das Pokémon am Ende jeder Runde\n1/8 seiner maximalen KP. Bei Sonnenschein hingegen verliert\nes am Ende jeder Runde 1/8 seiner maximalen KP."
+  },
+  "download": {
+    "desc": "Das Pokémon vergleicht die Verteidigung und die\nSpezial-Verteidigung von Gegnern miteinander.\nIst die Verteidigung höher, wird der eigene Spezial-Angriff\num 1 Stufe erhöht. Ist die Spezial-Verteidigung höher,\nwird der eigene Angriff um 1 Stufe erhöht."
   },
   "ironfist": {
     "desc": "Die Stärke von Hiebattacken des Pokémon wird um 20 %\nerhöht."
@@ -299,8 +308,14 @@
   "filter": {
     "desc": "Der Schaden, den das Pokémon durch sehr effektive Attacken\nerleidet, wird um 25 % gesenkt."
   },
+  "slowstart": {
+    "desc": "Bei Kampfantritt werden der Angriff und die Initiative des\nPokémon 5 Runden lang halbiert."
+  },
   "scrappy": {
     "desc": "Normal- und Kampf-Attacken des Pokémon treffen auch\nPokémon vom Typ Geist. Außerdem wirkt Bedroher bei\nihm nicht."
+  },
+  "stormdrain": {
+    "desc": "Das Pokémon zieht Wasser-Attacken an, die aber keine\nWirkung auf es haben. Stattdessen erhöhen sie seinen\nSpezial-Angriff um 1 Stufe."
   },
   "icebody": {
     "desc": "Bei Schnee regeneriert das Pokémon am Ende jeder Runde\n1/16 seiner maximalen KP."
@@ -315,7 +330,7 @@
     "desc": "Bei Kampfantritt erkennt das Pokémon die getragenen Items\nvon Gegnern."
   },
   "reckless": {
-    "desc": "Die Stärke von Attacken des Pokémon, durch die es selbst\nSchaden erleidet, wird um 20 % erhöht."
+    "desc": "Die Stärke von Attacken des Pokémon, durch die es selbst\ndurch Rückstoß oder bei Fehlschlag Schaden erleidet,\nwird um 20 % erhöht."
   },
   "pickpocket": {
     "desc": "Trägt das Pokémon kein Item und wird von einer Kontaktattacke\ngetroffen, stiehlt es das Item des Angreifers."
@@ -352,6 +367,9 @@
   },
   "multiscale": {
     "desc": "Bei vollen KP wird der erlittene Schaden des Pokémon halbiert."
+  },
+  "toxicboost": {
+    "desc": "Ist das Pokémon vergiftet oder schwer vergiftet,\nwird die Stärke seiner physischen Attacken verdoppelt."
   },
   "harvest": {
     "desc": "Hat das Pokémon eine Beere gegessen, kann es diese am Ende\njeder Runde mit 50%iger Wahrscheinlichkeit erneut erzeugen.\nBei Sonnenschein gelingt dies garantiert."
@@ -485,6 +503,9 @@
   "emergencyexit": {
     "desc": "Fallen die KP des Pokémon auf die Hälfte des Maximalwerts\noder weniger, wird es ausgewechselt."
   },
+  "watercompaction": {
+    "desc": "Erleidet das Pokémon Schaden durch eine Wasser-Attacke,\nwird seine Verteidigung um 2 Stufen erhöht."
+  },
   "merciless": {
     "desc": "Bei Angriffen auf vergiftete oder schwer vergiftete Ziele hat das\nPokémon Volltreffergarantie."
   },
@@ -512,6 +533,9 @@
   "disguise": {
     "desc": "Befindet sich das Pokémon in der Verkleideten Form und würde\neigentlich durch eine Attacke Schaden erleiden, verbraucht es\nstattdessen 1/8 seiner maximalen KP und wechselt in die\nEntlarvte Form."
   },
+  "battlebond": {
+    "desc": "Der Angriff, der Spezial-Angriff und die Initiative des Pokémon\nwerden um 1 Stufe erhöht, wenn es ein anderes Pokémon mit\neinem Angriff besiegt.\nDieser Effekt wird pro Kampf nur ein Mal ausgelöst."
+  },
   "corrosion": {
     "desc": "Das Pokémon kann selbst Pokémon vom Typ Gift oder Stahl\nvergiften oder schwer vergiften."
   },
@@ -528,7 +552,7 @@
     "desc": "Wird das Pokémon von einer Kontaktattacke getroffen,\nwird die Initiative des Angreifers um 1 Stufe gesenkt."
   },
   "receiver": {
-    "desc": "Das Pokémon erhält die Fähigkeit eines Mitstreiters,\nwenn dieser besiegt wird."
+    "desc": "Das Pokémon nimmt die Fähigkeit eines Mitstreiters an,\nwenn dieser auf dem Kampffeld besiegt wird."
   },
   "electricsurge": {
     "desc": "Das Pokémon erzeugt bei Kampfantritt auf dem gesamten\nKampffeld ein Elektrofeld, das 5 Runden lang anhält."
@@ -546,7 +570,7 @@
     "desc": "Das Pokémon wirft Effekte, die seine Statuswerte senken\nwürden, auf den Verursacher zurück."
   },
   "stalwart": {
-    "desc": "Das Pokémon ignoriert die Effekte von Fähigkeiten und\nAttacken, die Attacken umleiten."
+    "desc": "Das Pokémon ignoriert die Effekte von Fähigkeiten und\nAttacken, die Attacken umleiten.\nAußerdem ignoriert es beim Einsatz von Attacken die Effekte\nvon Delegator von Zielen."
   },
   "punkrock": {
     "desc": "Die Stärke der Geräuschattacken des Pokémon wird\num 30 % erhöht.\nDer Schaden, den es selbst durch Geräuschattacken erleidet,\nwird halbiert."
@@ -581,6 +605,12 @@
   "curiousmedicine": {
     "desc": "Das Pokémon hebt bei Kampfantritt alle Statuswertänderungen\nvon Mitstreitern auf."
   },
+  "transistor": {
+    "desc": "Die Stärke von Elektro-Attacken des Pokémon wird\num 30 % erhöht."
+  },
+  "dragonsmaw": {
+    "desc": "Die Stärke von Drachen-Attacken des Pokémon wird\num 50 % erhöht."
+  },
   "seedsower": {
     "desc": "Erleidet das Pokémon Schaden durch eine Attacke,\nerzeugt es auf dem gesamten Kampffeld ein Grasfeld,\ndas 5 Runden lang anhält."
   },
@@ -595,6 +625,9 @@
   },
   "zerotohero": {
     "desc": "Wird das Pokémon ausgewechselt, nimmt es die Heldenform an."
+  },
+  "commander": {
+    "desc": "Befindet sich ein Heerashai auf der Mitstreiterseite, springt das\nPokémon bei Kampfantritt in dessen Maul.\nAngriff, Verteidigung, Spezial-Angriff, Spezial-Verteidigung und\nInitiative von Heerashai werden um 2 Stufen erhöht."
   },
   "electromorphosis": {
     "desc": "Erleidet das Pokémon Schaden durch eine Attacke,\nwird es in den Zustand Elektro-Boost versetzt."
@@ -613,6 +646,9 @@
   },
   "supremeoverlord": {
     "desc": "Bei Kampfantritt wird die Stärke der Attacken des Pokémon\nfür jedes bisher besiegte Team-Mitglied um 10 % erhöht,\nbis zu einem Maximalwert von 50 %."
+  },
+  "costar": {
+    "desc": "Das Pokémon kopiert bei Kampfantritt die\nStatuswertänderungen eines Mitstreiters."
   },
   "toxicdebris": {
     "desc": "Erleidet das Pokémon Schaden durch eine physische Attacke,\nerzeugt es den Zustand Giftspitzen auf der Gegnerseite."
@@ -649,5 +685,8 @@
   },
   "auraguard": {
     "desc": "Der Schaden, den das Pokémon durch Kontaktattacken\nerleidet, wird halbiert."
+  },
+  "specialorder": {
+    "desc": "Bei Kampfantritt wird der Spezial-Angriff des Pokémon\num 1 Stufe erhöht."
   }
 }

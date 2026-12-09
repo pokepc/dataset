@@ -44,11 +44,14 @@
   "insomnia": {
     "desc": "Rende il Pokémon immune agli stati Sonno e Sonnolenza."
   },
+  "colorchange": {
+    "desc": "Permette al Pokémon di cambiare il proprio tipo in quello\ndella mossa che gli ha inflitto danni."
+  },
   "immunity": {
     "desc": "Rende il Pokémon immune agli stati Avvelenamento\ne Iperavvelenamento."
   },
   "flashfire": {
-    "desc": "Rende il Pokémon immune alle mosse di tipo Fuoco e fa sì che\nentri nello stato Fuocardore se ne subisce una."
+    "desc": "Rende il Pokémon immune alle mosse di tipo Fuoco e fa sì che\nentri nello stato Carica infuocata se ne subisce una."
   },
   "shielddust": {
     "desc": "Rende il Pokémon immune agli effetti aggiuntivi degli attacchi."
@@ -63,7 +66,7 @@
     "desc": "Diminuisce l'Attacco degli avversari di 1 grado quando\nil Pokémon entra in campo."
   },
   "shadowtag": {
-    "desc": "Impedisce la sostituzione agli avversari."
+    "desc": "Impedisce la sostituzione agli avversari. Non ha effetto\nsui Pokémon di tipo Spettro."
   },
   "roughskin": {
     "desc": "Permette al Pokémon di causare a chi lo colpisce con una mossa\nda contatto danni pari a 1/8 dei PS massimi di quest'ultimo."
@@ -109,6 +112,9 @@
   },
   "magmaarmor": {
     "desc": "Rende il Pokémon immune allo stato Congelamento."
+  },
+  "waterveil": {
+    "desc": "Rende il Pokémon immune allo stato Scottatura."
   },
   "soundproof": {
     "desc": "Rende il Pokémon immune alle mosse della classe Suono."
@@ -225,7 +231,7 @@
     "desc": "Aumenta l'Attacco fino al 6º grado se il Pokémon subisce\nun brutto colpo."
   },
   "unburden": {
-    "desc": "Raddoppia la Velocità del Pokémon se usa o perde\nuno strumento."
+    "desc": "Raddoppia la Velocità del Pokémon se usa o perde\nuno strumento. Quando il Pokémon lascia il campo,\nl'aumento viene azzerato."
   },
   "heatproof": {
     "desc": "Dimezza i danni subiti dalle mosse di tipo Fuoco e\ndallo stato Scottatura."
@@ -235,6 +241,9 @@
   },
   "dryskin": {
     "desc": "Rende il Pokémon immune alle mosse di tipo Acqua e gli\npermette di recuperare 1/4 dei suoi PS massimi se ne subisce\nuna. Tuttavia, fa sì che le mosse di tipo Fuoco gli infliggano\nil 25% dei danni in più.\nPermette anche di recuperare 1/8 dei PS massimi alla fine\ndi ogni turno se lo stato Pioggia è attivo, ma ne fa perdere\n1/8 se lo stato attivo è Sole intenso."
+  },
+  "download": {
+    "desc": "Confronta la Difesa e la Difesa Speciale degli avversari.\nSe la loro Difesa è più alta della Difesa Speciale,\naumenta di 1 grado l'Attacco Speciale del Pokémon.\nViceversa, aumenta di 1 grado il suo Attacco."
   },
   "ironfist": {
     "desc": "Aumenta del 20% la potenza delle mosse della classe Pugno."
@@ -299,8 +308,14 @@
   "filter": {
     "desc": "Riduce del 25% i danni subiti dalle mosse superefficaci."
   },
+  "slowstart": {
+    "desc": "Dimezza l'Attacco e la Velocità del Pokémon per 5 turni\nquando entra in campo."
+  },
   "scrappy": {
     "desc": "Permette di colpire Pokémon di tipo Spettro con mosse\ndi tipo Normale e Lotta. Inoltre, rende il Pokémon immune\nall'effetto di Prepotenza."
+  },
+  "stormdrain": {
+    "desc": "Attira verso il Pokémon le mosse di tipo Acqua e le neutralizza,\naumentando invece l'Attacco Speciale di 1 grado."
   },
   "icebody": {
     "desc": "Restituisce 1/16 dei PS massimi alla fine di ogni turno in cui\nlo stato Neve è attivo."
@@ -315,7 +330,7 @@
     "desc": "Rivela lo strumento che un avversario ha con sé quando\nil Pokémon entra in campo."
   },
   "reckless": {
-    "desc": "Potenzia del 20% le mosse che infliggono danni a chi le usa."
+    "desc": "Potenzia del 20% le mosse che, quando vanno a segno o\nquando falliscono, infliggono danni a chi le usa."
   },
   "pickpocket": {
     "desc": "Permette al Pokémon di rubare uno strumento, se non ne ha\ngià uno, a chi lo colpisce con un mossa da contatto."
@@ -352,6 +367,9 @@
   },
   "multiscale": {
     "desc": "Dimezza i danni subiti dal Pokémon quando ha tutti i PS."
+  },
+  "toxicboost": {
+    "desc": "Raddoppia la potenza delle mosse fisiche se il Pokémon\nè affetto dallo stato Avvelenamento o Iperavvelenamento."
   },
   "harvest": {
     "desc": "Conferisce al Pokémon il 50% di probabilità di rigenerare\nla bacca utilizzata alla fine di ogni turno. La percentuale sale\nal 100% se lo stato Sole intenso è attivo."
@@ -485,6 +503,9 @@
   "emergencyexit": {
     "desc": "Fa sì che il Pokémon lasci subito il campo quando\ni suoi PS scendono a metà o meno."
   },
+  "watercompaction": {
+    "desc": "Aumenta di 2 gradi la Difesa del Pokémon quando subisce\ndanni da una mossa di tipo Acqua."
+  },
   "merciless": {
     "desc": "Fa sì che gli attacchi sferrati su un bersaglio affetto dallo stato\nAvvelenamento o Iperavvelenamento risultino sempre\nin brutti colpi."
   },
@@ -512,6 +533,9 @@
   "disguise": {
     "desc": "Fa sì che il Pokémon, anziché subire danni normali quando viene\nattaccato in Forma Mascherata, perda 1/8 dei suoi PS massimi\ne assuma la Forma Smascherata."
   },
+  "battlebond": {
+    "desc": "Aumenta di 1 grado l'Attacco, l'Attacco Speciale e la Velocità\nquando il Pokémon causa un KO con un attacco.\nL'effetto si attiva una volta per lotta."
+  },
   "corrosion": {
     "desc": "Permette al Pokémon di causare gli stati Avvelenamento e\nIperavvelenamento anche a bersagli di tipo Acciaio o Veleno."
   },
@@ -528,7 +552,7 @@
     "desc": "Riduce di 1 grado la Velocità di chi colpisce il Pokémon\ncon una mossa da contatto."
   },
   "receiver": {
-    "desc": "Cambia l'abilità del Pokémon in quella di un alleato andato KO."
+    "desc": "Cambia l'abilità del Pokémon in quella di un alleato in campo\nquando quest'ultimo va KO."
   },
   "electricsurge": {
     "desc": "Quando il Pokémon entra in campo, causa lo stato Campo\nelettrico sull'intero campo di lotta per 5 turni."
@@ -546,7 +570,7 @@
     "desc": "Permette al Pokémon di rimandare al mittente le diminuzioni\nalle statistiche, senza subirne gli effetti."
   },
   "stalwart": {
-    "desc": "Permette di ignorare gli effetti di mosse e abilità avversarie\nche attirano le mosse."
+    "desc": "Permette di ignorare gli effetti di mosse e abilità che attirano\nle mosse. Permette inoltre di attaccare ignorando l'effetto\ndi Sostituto."
   },
   "punkrock": {
     "desc": "Aumenta del 30% la potenza delle mosse della classe Suono\ne dimezza i danni subiti dalle stesse."
@@ -581,6 +605,12 @@
   "curiousmedicine": {
     "desc": "Annulla le modifiche alle statistiche degli alleati del Pokémon\nquando entra in campo."
   },
+  "transistor": {
+    "desc": "Aumenta del 30% la potenza delle mosse di tipo Elettro."
+  },
+  "dragonsmaw": {
+    "desc": "Aumenta del 50% la potenza delle mosse di tipo Drago."
+  },
   "seedsower": {
     "desc": "Causa lo stato Campo erboso sull'intero campo di lotta\nper 5 turni quando il Pokémon subisce danni da una mossa."
   },
@@ -595,6 +625,9 @@
   },
   "zerotohero": {
     "desc": "Permette al Pokémon di assumere la Forma Possente quando\nlascia il campo."
+  },
+  "commander": {
+    "desc": "Permette al Pokémon, quando entra in campo e c'è un Dondozo\nalleato, di infilarglisi in bocca e aumentarne di 2 gradi l'Attacco,\nla Difesa, l'Attacco Speciale, la Difesa Speciale e la Velocità."
   },
   "electromorphosis": {
     "desc": "Fa entrare il Pokémon nello stato Carica elettrica quando\nsubisce danni da una mossa."
@@ -613,6 +646,9 @@
   },
   "supremeoverlord": {
     "desc": "Aumenta la potenza delle mosse del Pokémon del 10% per\nciascun alleato andato KO durante la lotta, fino a un massimo\ndi 50%. L'effetto si attiva quando il Pokémon entra in campo."
+  },
+  "costar": {
+    "desc": "Copia le modifiche alle statistiche dell'alleato quando\nil Pokémon entra in campo."
   },
   "toxicdebris": {
     "desc": "Causa lo stato Punte velenose nel campo avversario quando\nil Pokémon subisce danni da una mossa fisica."
@@ -649,5 +685,8 @@
   },
   "auraguard": {
     "desc": "Dimezza i danni subiti dalle mosse da contatto."
+  },
+  "specialorder": {
+    "desc": "Aumenta di 1 grado l'Attacco Speciale del Pokémon\nquando entra in campo."
   }
 }

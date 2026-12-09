@@ -65,7 +65,7 @@
   },
   "unable-to-repeat": {
     "name": "Folgensperre",
-    "desc": "Das Pokémon kann dieselbe Attacke nicht\n2-mal in Folge einsetzen."
+    "desc": "Das Pokémon kann dieselbe Attacke nicht\n2-mal in Folge auswählen."
   },
   "tailwind": {
     "name": "Rückenwind",
@@ -169,7 +169,7 @@
   },
   "bound": {
     "name": "Umschlingung",
-    "desc": "Das Pokémon erleidet 4 bis 5 Runden lang am\nEnde jeder Runde Schaden in Höhe von 1/8\nseiner maximalen KP und kann nicht\nausgewechselt werden."
+    "desc": "Das Pokémon erleidet 4 bis 5 Runden lang am\nEnde jeder Runde Schaden in Höhe von 1/8\nseiner maximalen KP.\nAußerdem kann es nicht ausgewechselt werden,\naußer es ist vom Typ Geist."
   },
   "rampaging": {
     "name": "Tobsucht",
@@ -274,5 +274,17 @@
   "micle-berry": {
     "name": "Wunfrubeere",
     "desc": "Die Genauigkeit der nächsten Attacke, die das\nPokémon einsetzt, wird um 20 % erhöht."
+  },
+  "fire-boost": {
+    "name": "Feuer-Boost",
+    "desc": "Die Stärke von Feuer-Attacken des Pokémon wird\num 50 % erhöht."
+  },
+  "commander": {
+    "name": "Kommandant",
+    "desc": "Das Pokémon befindet sich im Maul eines\nHeerashai und kann nicht von Attacken\ngetroffen werden oder selbst handeln."
+  },
+  "commander-host": {
+    "name": "Kommandant",
+    "desc": "Das Pokémon hat ein Nigiragi im Maul und kann\nnicht ausgewechselt werden."
   }
 }
