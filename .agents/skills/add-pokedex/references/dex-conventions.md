@@ -9,12 +9,13 @@ Reference for `.claude/skills/add-pokedex`. Schema lives in `src/lib/schemas.ts`
 | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | `id`                 | Must match the filename stem. Nothing asserts this, but every file follows it                                                             |
 | `name`               | Not in the dex file: English text goes in `data/i18n/eng/pokedexes.json` (`name`, plus `shortDesc`/`desc` when used)                      |
-| `gen`                | `0` for spinoffs (both Pokopia dexes, both champions rosters), otherwise the real generation                                              |
+| `gen`                | `0` for spinoffs (both Pokopia dexes, the champions rosters), otherwise the real generation                                               |
 | `region`             | Slug from `data/regions.json`, or `null` (`national`, champions rosters). Not cross-validated by any test — a wrong value passes silently |
 | `isNational`         | `false` in every file including `national.json`. Effectively unused                                                                       |
 | `baseDex`            | Parent dex for sub-dexes, else `null`                                                                                                     |
 | `pkApiId`            | PokeAPI pokedex id as a **string** (`kanto` is `"2"`), `null` when PokeAPI has no equivalent                                              |
-| `shortDesc` / `desc` | Text, so in `data/i18n/eng/pokedexes.json`. Only the two champions rosters use them                                                       |
+| `releaseDate`        | Optional `YYYY-MM-DD` date the dex took effect. Only the champions rosters set it (their regulation start); omit it for game dexes        |
+| `shortDesc` / `desc` | Text, so in `data/i18n/eng/pokedexes.json`. Only the champions rosters use them                                                           |
 | `entries`            | `.strict()` per entry — unknown keys are a hard failure. `[]` is valid                                                                    |
 
 ### baseDex precedents
@@ -53,6 +54,7 @@ Pokédex" and the Event dex simply the "Event Pokédex". Match the game's siblin
 | `dexNum`         | **Local** number for regional/game dexes; national number for `national*` and the champions rosters |
 | `isForm`         | Secondary slot of a local number — see below                                                        |
 | `transferOnly`   | Champions rosters only                                                                              |
+| `isNew`          | Champions rosters only: `true` on entries first usable in that regulation set; omitted otherwise    |
 | `originDex`      | `kalos-mega` only (all 96 entries point at `kalos-lumiose`)                                         |
 | `isNonCanonical` | In the schema, used by zero entries                                                                 |
 | `meta`           | Game-exclusive forms with no pid of their own                                                       |

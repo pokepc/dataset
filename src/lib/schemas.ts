@@ -263,6 +263,12 @@ export const pokedexEntrySchema = z.strictObject({
   dexNum,
   isForm: z.boolean(),
   transferOnly: z.boolean().optional(),
+  isNew: z
+    .boolean()
+    .optional()
+    .describe(
+      'True when the entry joins the dex in this release, e.g. a Pokémon first usable in a Champions regulation set. Omitted means not new or not tracked.',
+    ),
   originDex: slugSchema.optional(),
   isNonCanonical: z.boolean().optional(), // not a canonical main-series species or form, e.g. Mosslax
   // Data for entries that the main-series dataset does not describe, e.g. Pokopia's special forms.
@@ -286,6 +292,11 @@ export const pokedexSchema = z.strictObject({
   isNational: z.boolean(),
   baseDex: slugSchema.nullable(),
   pkApiId: z.string().nullable(),
+  releaseDate: dateDay
+    .optional()
+    .describe(
+      'Date the dex took effect (YYYY-MM-DD), e.g. the start of a Champions regulation set. Omitted when the dex shipped with its game.',
+    ),
   entries: z.array(pokedexEntrySchema),
 })
 
